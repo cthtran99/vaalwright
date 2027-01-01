@@ -65,6 +65,9 @@ describe('selected listing revalidation',()=>{
  it('can request a younger cached quote without changing the normal cache lifetime',async()=>{
   const q=new TradeRequestQueue(),send=vi.fn(async()=>reply());const first=await q.request('a','fetch',send);await vi.advanceTimersByTimeAsync(1200);const cached=await q.request('a','fetch',send);expect(cached.headers['x-tembrune-observed-at']).toBe(first.headers['x-tembrune-observed-at']);const fresh=await q.request('a','fetch',send,undefined,500);expect(send).toHaveBeenCalledTimes(2);expect(fresh.headers['x-tembrune-observed-at']).toBe('101200');
  });
+ it('forces a fresh provider request even when the cached response has the same millisecond timestamp',async()=>{
+  const q=new TradeRequestQueue(),send=vi.fn(async()=>reply());await q.request('same','search',send);const result=q.request('same','search',send,undefined,0);await vi.advanceTimersByTimeAsync(1200);await result;expect(send).toHaveBeenCalledTimes(2);
+ });
  it('uses live short-window cadence while retaining minute and hour budgets',async()=>{
   const q=new TradeRequestQueue(),times:number[]=[],send=async()=>{times.push(Date.now());return reply(200,{'x-rate-limit-policy':'search','x-rate-limit-rules':'Account,Ip','x-rate-limit-account':'3:5:60','x-rate-limit-account-state':'1:5:0','x-rate-limit-ip':'8:10:60,15:60:120,60:300:1800,600:21600:3600','x-rate-limit-ip-state':'1:10:0,2:60:0,6:300:0,250:21600:0'});};
   await q.request('a','search',send);const b=q.request('b','search',send);await vi.advanceTimersByTimeAsync(2183);expect(times).toHaveLength(1);await vi.advanceTimersByTimeAsync(1);await b;expect(times).toEqual([100000,102184]);
@@ -96,5 +99,20 @@ describe('cancelled interactive requests still account for server quota',()=>{
  });
  it('does not retry an unwanted 429 after every UI consumer has cancelled',async()=>{
   const q=new TradeRequestQueue(),controller=new AbortController();let complete!:(r:TradeReply)=>void;const send=vi.fn(()=>new Promise<TradeReply>(r=>{complete=r;}));const request=q.request('old','search',send,controller.signal).catch(e=>e.name);await ticks();controller.abort();expect(await request).toBe('AbortError');complete(reply(429,{'retry-after':'5'}));await ticks();await vi.advanceTimersByTimeAsync(20000);expect(send).toHaveBeenCalledTimes(1);
+ });
+});
+describe('separate verified provider policies',()=>{
+ beforeEach(()=>{vi.useFakeTimers();vi.setSystemTime(100000);});afterEach(()=>vi.useRealTimers());
+ it('paces independent known policies separately while retaining serialized requests and headroom',async()=>{
+  const q=new TradeRequestQueue(),times:{policy:string;at:number}[]=[];
+  const send=(policy:string)=>async()=>{const at=Date.now();times.push({policy,at});const own=times.filter(t=>t.policy===policy),max=policy==='search'?3:6,period=policy==='search'?5:4;return reply(200,{'x-rate-limit-policy':policy,'x-rate-limit-rules':'Account','x-rate-limit-account':`${max}:${period}:60`,'x-rate-limit-account-state':`${own.filter(t=>t.at>at-period*1000).length}:${period}:0`});};
+  for(const policy of ['search','fetch','search','fetch','fetch','search','fetch','fetch','fetch','fetch']){const result=q.request(String(times.length),policy,send(policy));await vi.runAllTimersAsync();await result;}
+  expect(times[1].at).toBe(102184);expect(times[2].at).toBe(102184);expect(times[3].at-times[1].at).toBe(934);
+  for(const row of times){const period=row.policy==='search'?5000:4000,max=row.policy==='search'?2:5;expect(times.filter(t=>t.policy===row.policy&&t.at<=row.at&&t.at>row.at-period).length).toBeLessThanOrEqual(max);}
+ });
+ it('keeps the conservative global gap when a policy lacks complete quota headers',async()=>{
+  const q=new TradeRequestQueue(),times:number[]=[];const a=q.request('a','search',async()=>reply(200,{'x-rate-limit-policy':'search','x-rate-limit-rules':'Account','x-rate-limit-account':'3:5:60','x-rate-limit-account-state':'1:5:0'}));await a;
+  const b=q.request('b','fetch',async()=>{times.push(Date.now());return reply(200,{'x-rate-limit-policy':'fetch'});});await vi.advanceTimersByTimeAsync(2184);await b;
+  const c=q.request('c','search',async()=>{times.push(Date.now());return reply();});await vi.advanceTimersByTimeAsync(1199);expect(times).toHaveLength(1);await vi.advanceTimersByTimeAsync(1);await c;expect(times).toEqual([102184,103384]);
  });
 });

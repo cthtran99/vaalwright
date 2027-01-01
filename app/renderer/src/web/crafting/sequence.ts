@@ -22,6 +22,13 @@ interface Edge {p:number;state:PlannedState;trace?:PlanStep[]}
 // inside actions() would retain the entire completed graph through its scope.
 function previewEdge(edge:Edge,state:PlannedState,p:number):Edge{return{p,state,get trace(){return edge.trace;}};}
 interface Action {target?:Target;kind:PlanStep['kind'];label:string;names:string[];cost:number;edges:Edge[];protection:number;quantities?:Record<string,number>;note?:string;catalystQuality?:number;risky?:number;displayProbability?:number;chanceLabel?:string;onMiss?:string}
+
+function previewWithNote(preview:Action,action:Action):Action{
+ let note:string|undefined;
+ // Keep this getter outside the solver scope so it retains only its source
+ // action, not a completed graph. Only displayed instructions need the text.
+ return Object.defineProperty(preview,'note',{enumerable:true,get(){return note??='Disable Divine-affecting omens. Start each preview with an ordinary Divine reset, then apply Hinekora’s Lock. Activate the exact crafting omen setup and inspect '+action.names.join(' + ')+'. Commit only a required outcome with every earlier required stat intact. '+(action.kind==='fracture'?'Accepted fracture: '+action.chanceLabel?.replace('Random fracture: ','')+'. ':'')+'Existing unfrozen tier ranges either always meet their final floor or cannot yet meet it; resets cannot lose an achieved final stat. Estimated repeated independent previews use the normal modifier weights. Quantities include all Locks and resets; the crafting currency and its omen are spent only once on an accepted preview. RNG remains in preview count and cost; finite spending is not guaranteed.';}});
+}
 interface Node {p:number;cost:number;risky:number;materials:Record<string,number>;action?:Action;children?:{edge:Edge;node:Node}[];catalystEstimate?:boolean;completion?:PlanStep[]}
 const grades=[
   {transmute:'Orb of Transmutation',augment:'Orb of Augmentation',regal:'Regal Orb',exalt:'Exalted Orb',magicFloor:0,rareFloor:0},
@@ -313,6 +320,19 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     }
     const previewPrice=price(["Hinekora's Lock",'Divine Orb']);
     if(input.allowEstimates&&input.objective!=='guaranteed'&&previewPrice!=null&&divineResetSafe(input,s)){
+      const frozenBefore=new Set(s.mods.filter(r=>r.fractured).map(r=>r.mod)),previewFrames=new WeakMap<PlannedState,PlannedState>();
+      function previewFrame(frame:PlannedState):PlannedState{
+        const known=previewFrames.get(frame);if(known)return known;
+        let mods:ItemState['mods']|undefined;
+        for(let i=0;i<frame.mods.length;i++){
+          const before=frame.mods[i],after=frozenBefore.has(before.mod)?before:resetRow(before,false);
+          if(after!==before&&!mods)mods=frame.mods.slice(0,i);
+          if(mods)mods.push(after);
+        }
+        // A preview of an already range-valued state changes no item rows.
+        // Share that exact state, including its mask and canonical-key caches.
+        const result=mods?{...frame,mods}:frame;previewFrames.set(frame,result);return result;
+      }
       if(s.rarity==='Rare')for(const side of [undefined,'prefix','suffix'] as const){
         const pool=removable(s,context(()=>0,[]),side),good=pool.filter(row=>![...input.targets,...(input.completion?.sanctify?.protectedTargets??[])].some(t=>hit({rarity:s.rarity,mods:[row.mod]},t))&&remaining.some(t=>{const wanted=byId.get(t.mod)!;return byId.get(row.mod.mod)!.family.some(f=>wanted.family.includes(f))||byId.get(row.mod.mod)!.kind===wanted.kind&&remaining.filter(t=>byId.get(t.mod)!.kind===wanted.kind).length>caps[wanted.kind]-counts[wanted.kind];}));
         if(!good.length||good.length===pool.length)continue;
@@ -324,7 +344,7 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
         if(!['roll','fracture'].includes(action.kind)||action.displayProbability!=null||action.catalystQuality!=null||action.edges.some(e=>e.trace))continue;
         const p=action.edges.reduce((n,e)=>n+e.p,0);if(!(p>0&&p<1-1e-12))continue;
         const quantities={...(action.quantities??Object.fromEntries(action.names.map(n=>[n,1]))),"Hinekora's Lock":1/p,'Divine Orb':1/p};
-        result.push({...action,label:action.kind==='fracture'?'Preview the fracture before committing':'Preview the modifier before committing',names:[...action.names,"Hinekora's Lock",'Divine Orb'],quantities,cost:action.cost+previewPrice/p,edges:action.edges.map(e=>previewEdge(e,{...e.state,mods:e.state.mods.map(r=>s.mods.some(b=>b.mod===r.mod&&b.fractured)?r:resetRow(r,false))},e.p/p)),risky:1,displayProbability:p,chanceLabel:'Random preview; commit only a preserving required outcome',onMiss:'Do not apply the previewed crafting currency. Disable Divine-affecting omens, use an ordinary Divine to clear foresight, then apply another Lock and preview again. Stop if the actual item fails the listed reset prerequisites.',note:'Disable Divine-affecting omens. Start each preview with an ordinary Divine reset, then apply Hinekora’s Lock. Activate the exact crafting omen setup and inspect '+action.names.join(' + ')+'. Commit only a required outcome with every earlier required stat intact. '+(action.kind==='fracture'?'Accepted fracture: '+action.chanceLabel?.replace('Random fracture: ','')+'. ':'')+'Existing unfrozen tier ranges either always meet their final floor or cannot yet meet it; resets cannot lose an achieved final stat. Estimated repeated independent previews use the normal modifier weights. Quantities include all Locks and resets; the crafting currency and its omen are spent only once on an accepted preview. RNG remains in preview count and cost; finite spending is not guaranteed.'});
+        result.push(previewWithNote({...action,label:action.kind==='fracture'?'Preview the fracture before committing':'Preview the modifier before committing',names:[...action.names,"Hinekora's Lock",'Divine Orb'],quantities,cost:action.cost+previewPrice/p,edges:action.edges.map(e=>previewEdge(e,previewFrame(e.state),e.p/p)),risky:1,displayProbability:p,chanceLabel:'Random preview; commit only a preserving required outcome',onMiss:'Do not apply the previewed crafting currency. Disable Divine-affecting omens, use an ordinary Divine to clear foresight, then apply another Lock and preview again. Stop if the actual item fails the listed reset prerequisites.'},action));
       }
     }
     const preserving=input.completion?.sanctify?result.filter(a=>a.edges.every(e=>preserves(s,e.state))):result;

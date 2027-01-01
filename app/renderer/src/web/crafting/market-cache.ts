@@ -4,7 +4,7 @@ import {marketPricesStale} from './price-age';
 export type MarketScope=Pick<PlanInput,'data'|'variant'|'baseName'|'itemLevel'|'targets'|'objective'|'catalystEstimates'|'completion'>&{league:string;accountName?:string};
 export async function marketScopeKey(scope:MarketScope){
  // Bump the marker when parser, mapping or market-selection semantics change.
- const text=JSON.stringify([1,scope.data,scope.variant,scope.baseName,scope.itemLevel,scope.targets,scope.objective,scope.catalystEstimates,scope.completion,scope.league,scope.accountName]);
+ const text=JSON.stringify([2,scope.data,scope.variant,scope.baseName,scope.itemLevel,scope.targets,scope.objective,scope.catalystEstimates,scope.completion,scope.league,scope.accountName]);
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
 }
 export function validMarket(market:MarketResult|undefined|null,scope:string,now=Date.now()):market is MarketResult{

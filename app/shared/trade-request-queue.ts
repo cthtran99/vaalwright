@@ -67,7 +67,7 @@ export class TradeRequestQueue {
     }
   >();
   private cache = new Map<string, { reply: TradeReply; expires: number }>();
-  private policies = new Map<string, { spacing: number; next: number; history:number[] }>();
+  private policies = new Map<string, { spacing: number; next: number; history:number[];verified:boolean }>();
   private endpointPolicies = new Map<string, string>();
   private next = 0;
   private cooldown = 0;
@@ -76,6 +76,7 @@ export class TradeRequestQueue {
     this.cache.clear();
   }
   private cached(key: string, maxAge = this.ttl) {
+    if(maxAge<=0)return;
     const row = this.cache.get(key);
     if (row && row.expires > Date.now() && Date.now()>=Number(header(row.reply.headers,'x-tembrune-observed-at'))&&Date.now()-Number(header(row.reply.headers,'x-tembrune-observed-at'))<=maxAge) return row.reply;
     if (row && row.expires<=Date.now()) this.cache.delete(key);
@@ -98,11 +99,12 @@ export class TradeRequestQueue {
   private waitTime(endpoint: string) {
     const policy = this.endpointPolicies.get(endpoint),
       known = policy ? this.policies.get(policy) : undefined;
+    const verified=known?.verified&&[...this.endpointPolicies.values()].every(p=>this.policies.get(p)?.verified);
     // A new endpoint might share an already observed policy. Use the most
     // restrictive known deadline until its response identifies its policy.
     return Math.max(
       0,
-      this.next - Date.now(),
+      (verified?0:this.next) - Date.now(),
       this.cooldown - Date.now(),
       (known?.next ??
         Math.max(0, ...[...this.policies.values()].map((p) => p.next))) -
@@ -114,12 +116,15 @@ export class TradeRequestQueue {
       policy = header(reply.headers, "x-rate-limit-policy") || this.endpointPolicies.get(endpoint) || endpoint;
     this.endpointPolicies.set(endpoint, policy);
     const history=[...(this.policies.get(policy)?.history??[]).filter(t=>t>now-24*3600000),now];
-    let spacing = this.policies.get(policy)?.spacing??1200,
-      deadline = 0;
-    for (const rule of header(reply.headers, "x-rate-limit-rules")
+    let spacing = this.policies.get(policy)?.spacing??0,
+      deadline = 0,shortWindow=false;
+    const rules=header(reply.headers, "x-rate-limit-rules")
       .split(",")
       .map((s) => s.trim())
-      .filter(Boolean)) {
+      .filter(Boolean);
+    let verified=!!header(reply.headers,'x-rate-limit-policy')&&rules.length>0;
+    for (const rule of rules) {
+      let validRule=false;
       const states = header(reply.headers, `x-rate-limit-${rule}-state`)
         .split(",")
         .map((s) => s.split(":").map(Number));
@@ -128,17 +133,22 @@ export class TradeRequestQueue {
       )) {
         const [max, period] = entry.split(":").map(Number);
         if (!(max > 0 && period > 0)) continue;
+        validRule=true;
         // Short burst windows set cadence. Minute/hour windows remain hard
         // budgets below, with one request reserved; they do not add an
         // artificial full-window average delay to an isolated price check.
-        if(period<=10)spacing = Math.max(spacing, Math.ceil((1250 * period) / max) + 100);
+        if(period<=10){shortWindow=true;spacing = Math.max(spacing, Math.ceil((1250 * period) / max) + 100);}
         const state = states.find((s) => s[1] === period);
+        if(!state||state.length<3||state.some(n=>!Number.isFinite(n)))verified=false;
         if (state && state[0] >= max - 1)
           deadline = Math.max(deadline, (history.find(t=>t>now-period*1000)??now) + period * 1000 + 1000);
       }
+      if(!validRule)verified=false;
     }
+    if(!verified||!shortWindow)spacing=Math.max(spacing,1200);
     this.policies.set(policy, {
       spacing,
+      verified,
       // Cadence is between request starts. Waiting for the full response still
       // prevents overlap; response latency must not add a second pacing fee.
       // Server-reported exhausted windows and penalties remain response-based.
@@ -200,6 +210,7 @@ export class TradeRequestQueue {
                 ...reply.headers,
                 "x-tembrune-observed-at": String(Date.now()),
                 "x-tembrune-rate-retries": String(attempt),
+                "x-vaalwright-dispatched-at": String(startedAt),
               },
             };
             if (reply.status === 200) {

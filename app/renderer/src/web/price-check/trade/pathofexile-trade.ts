@@ -1285,9 +1285,11 @@ export async function requestTradeResultList(
   body: TradeRequest,
   leagueId: string,
   signal?: AbortSignal,
+  opts: {maxAgeMs?:number} = {},
 ): Promise<SearchResult> {
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
   let data = cache.get<SearchResult>([body, leagueId]);
+  if(opts.maxAgeMs!=null&&(opts.maxAgeMs<=0||!data?.observedAt||data.observedAt>Date.now()||Date.now()-data.observedAt>opts.maxAgeMs))data=undefined;
 
   if (!data) {
     // The desktop proxy owns the shared, policy-aware network queue.
@@ -1300,6 +1302,7 @@ export async function requestTradeResultList(
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
+          ...(opts.maxAgeMs==null?{}:{'x-tembrune-max-age':String(opts.maxAgeMs)}),
         },
         body: JSON.stringify(body),
       },
@@ -1335,7 +1338,7 @@ export async function requestResults(
 
   let data = cache.get<FetchResult[]>(resultIds);
   const maxAge=opts.maxAgeMs;
-  if(data&&maxAge!=null&&data.some(r=>!r.observedAt||r.observedAt>Date.now()||Date.now()-r.observedAt>maxAge))data=undefined;
+  if(data&&maxAge!=null&&(maxAge<=0||data.some(r=>!r.observedAt||r.observedAt>Date.now()||Date.now()-r.observedAt>maxAge)))data=undefined;
 
   if (!data) {
 

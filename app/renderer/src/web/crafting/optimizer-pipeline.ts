@@ -15,6 +15,9 @@ export function createOptimizerPipeline(options:{hardware?:number;factory?:()=>O
  const sessionId=crypto.randomUUID();let base:PlanInput|undefined,key='',capacity=0,stopped=false,failure:Error|undefined;
  const terminate=()=>{if(stopped)return;stopped=true;for(const worker of workers)worker.terminate();const error=new DOMException('Cancelled','AbortError');for(const task of jobs.values())if(!task.settled){task.settled=true;task.reject(error);}pending.length=0;active.clear();};
  function fail(error:Error){failure=error;for(const task of jobs.values())if(!task.settled){task.settled=true;task.reject(error);}terminate();}
+ function discardQueued(wanted:Set<string>){
+  for(let i=pending.length-1;i>=0;i--){const task=pending[i],id=candidateKey(task.candidate);if(wanted.has(id))continue;pending.splice(i,1);jobs.delete(id);task.settled=true;task.reject(new DOMException('Provisional item was not selected','AbortError'));}
+ }
  function dispatch(worker:OptimizerWorker){
   if(stopped||active.has(worker)||!pending.length)return;
   const preferred=pending.findIndex(t=>sequenceGroup(t.candidate)===affinity.get(worker)),task=pending.splice(preferred<0?0:preferred,1)[0];active.set(worker,task);affinity.set(worker,sequenceGroup(task.candidate));
@@ -35,6 +38,7 @@ export function createOptimizerPipeline(options:{hardware?:number;factory?:()=>O
   const exact=input.objective==='safe'||input.objective==='guaranteed'||input.targets.some(t=>t.rollFloor)||!!input.completion;if(!exact)return false;
   const next=mathKey(input);if(base&&next!==key)return false;
   if(!base){base=JSON.parse(JSON.stringify({...input,candidates:[]}));key=next;capacity=optimizerConcurrency({...input,candidates:Array.from({length:4},()=>input.candidates[0])},options.hardware);}
+  discardQueued(new Set(input.candidates.map(candidateKey)));
   for(const original of input.candidates){const id=candidateKey(original);if(jobs.has(id))continue;const candidate=JSON.parse(JSON.stringify(original));let resolve!:Task['resolve'],reject!:Task['reject'];const promise=new Promise<PlanResult>((r,j)=>{resolve=r;reject=j;});void promise.catch(()=>{});const task={candidate,promise,resolve,reject,settled:false};jobs.set(id,task);pending.push(task);}
   pump();return true;
  }
@@ -44,10 +48,13 @@ export function createOptimizerPipeline(options:{hardware?:number;factory?:()=>O
   // An unselected speculative item may fail. Let the ordinary full run decide
   // the final candidate set rather than failing an otherwise valid comparison.
   if(failure)return false;
-  if(!prepare(input))return false;
+  if(base&&mathKey(input)!==key)return false;
   const wanted=new Set(input.candidates.map(candidateKey));
-  // Unselected queued work can be discarded; every final candidate remains.
-  for(let i=pending.length-1;i>=0;i--)if(!wanted.has(candidateKey(pending[i].candidate)))pending.splice(i,1);
+  discardQueued(wanted);
+  // Only stop speculative jobs absent from the final market selection. Every
+  // final starting item, price, crafting action and protection rule is retained.
+  for(const [worker,task] of active){if(wanted.has(candidateKey(task.candidate)))continue;active.delete(worker);jobs.delete(candidateKey(task.candidate));task.settled=true;task.reject(new DOMException('Provisional item was not selected','AbortError'));worker.onmessage=null;worker.onerror=null;worker.terminate();workers.splice(workers.indexOf(worker),1);}
+  if(!prepare(input))return false;
   let done=0;
   void Promise.all(input.candidates.map(candidate=>jobs.get(candidateKey(candidate))!.promise.then(result=>{
    if(!stopped)callback({type:'progress',done:++done,total:input.candidates.length});

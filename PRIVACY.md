@@ -9,3 +9,5 @@ Bookmarks and the comparison cache are not uploaded as a shared library. Query f
 The in-game shortcuts use the clipboard to copy item text and send configured chat commands. The app does not read game memory or craft items for you. Purchases and currency use remain under your control.
 
 Public source and Windows downloads exclude the developer's profile, account data, cookies, local reports, private build bookmarks and machine paths. Keep your own profile and logs private when reporting problems. Never paste session cookies or tokens into an issue.
+
+Each installation uses its own local PoE sign-in and settings. No maintainer PoE account, session cookie, character profile or saved build library is configured in the public repository or Windows package. The repository is owned by its GitHub account; this does not provide an app connection to that owner's PoE account. Regression fixtures use anonymous identifiers and example links.

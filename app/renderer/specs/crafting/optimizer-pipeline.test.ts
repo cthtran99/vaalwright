@@ -24,3 +24,12 @@ it('cancels all active work without displaying late results',async()=>{
 it('falls back to a full final comparison if speculative work fails',()=>{
  const {run,workers}=setup();run.prepare(input(candidate('obsolete')));workers[0].onerror?.({message:'Speculative worker failed'} as ErrorEvent);expect(run.finish(input(candidate('actual')),()=>{})).toBe(false);expect(workers.every(w=>w.terminated)).toBe(true);
 });
+it('retires only unselected speculative work and computes every final candidate',async()=>{
+ const {run,workers,events}=setup(),a=candidate('a'),obsolete=candidate('obsolete'),queued=candidate('queued'),c=candidate('c');run.prepare(input(a,obsolete,queued));
+ const old=workers.find(w=>w.sent[0].input.candidates[0].id==='obsolete')!;expect(run.finish(input(a,c),m=>events.push(m))).toBe(true);expect(old.terminated).toBe(true);expect(workers.flatMap(w=>w.sent).some(p=>p.input.candidates[0].id==='queued')).toBe(false);
+ for(const worker of workers)if(!worker.terminated)worker.finish();await flush();expect(events.at(-1).result.routes.map((r:any)=>r.candidate.id)).toEqual(['a','c']);expect(workers.every(w=>w.terminated)).toBe(true);
+});
+it('can schedule a provisionally dropped item again if it belongs to the final selection',async()=>{
+ const {run,workers,events}=setup(),a=candidate('a'),b=candidate('b'),c=candidate('c');run.prepare(input(a,b,c));run.prepare(input(a,b));run.finish(input(a,b,c),m=>events.push(m));
+ for(const w of workers)w.finish();await flush();const active=workers.find(w=>w.sent.at(-1).input.candidates[0].id==='c')!;active.finish();await flush();expect(events.at(-1).result.routes.map((r:any)=>r.candidate.id)).toEqual(['a','b','c']);
+});

@@ -77,6 +77,7 @@ function buildForTarget(input:PlanInput,state:ItemState,itemLevel:number,fractur
     codes.set(row,code);
   }
   const radix=codeCount;
+  const seedShape=seedRows.reduce((shape,row)=>shape*radix+codes.get(row)!,0);
   interface Terminal {id:string;keep:number[];cleanup:{index:number;side:'prefix'|'suffix';names:string[]}[];valid:boolean}
   const terminals=new Map<number,Terminal>();
   const results:FractureAction[]=[];
@@ -85,24 +86,28 @@ function buildForTarget(input:PlanInput,state:ItemState,itemLevel:number,fractur
     const quantities:Record<string,number>={},edges=new Map<string,FractureEdge&{witness:number}>();
     const spend=(name:string,n:number)=>{quantities[name]=(quantities[name]??0)+n;};
     const rows=[...seedRows],trace:{row:RolledMod;name:string;p:number;cost:number}[]=[];
-    function visit(mass:number,depth:number,prefix:number,keptMask:number,junkMask:number){
+    function visit(mass:number,depth:number,prefix:number,keptMask:number,junkMask:number,shape:number){
       if(depth<schedule.length){
         const grade=schedule[depth],g=grades[grade],name=depth===0&&state.rarity==='Magic'?g.regal:g.exalt,unit=price(name);if(unit==null)return;
         const key=grade+':'+rows.map(r=>r.mod).sort().join('|');let available=legal.get(key);
         if(!available){const pool=groupedPools[grade].filter(e=>(e.mod.kind==='prefix'?prefix:rows.length-prefix)<caps[e.mod.kind]&&!e.mod.family.some(f=>familySet.has(f))),total=pool.reduce((n,e)=>n+e.weight,0),accepted=pool.filter(e=>!e.protect||e.good).reduce((n,e)=>n+e.weight/total,0);available={pool,total,accepted};legal.set(key,available);}
         const {pool,total,accepted}=available;if(!total)return;
         spend(name,mass);
+        // One witness slot per draw depth. Terminal outcomes never need a new
+        // family pool, so do not update that set on the final draw. Every
+        // ordered branch and every probability/material addition still runs.
+        const slot={row:pool[0].row,name,p:accepted,cost:unit},last=depth+1===schedule.length;trace.push(slot);
         for(const e of pool){
           if(e.protect&&!e.good)continue;
           const bit=e.mod.kind==='prefix'?1:2,nextKept=keptMask|(e.good?bit:0),nextJunk=junkMask|(e.good?0:bit);
           if(nextKept&nextJunk)continue;
-          rows.push(e.row);trace.push({row:e.row,name,p:accepted,cost:unit});for(const f of e.mod.family)familySet.add(f);
-          visit(mass*e.weight/total,depth+1,prefix+(bit===1?1:0),nextKept,nextJunk);
-          for(const f of e.mod.family)familySet.delete(f);trace.pop();rows.pop();
+          rows.push(e.row);slot.row=e.row;if(!last)for(const f of e.mod.family)familySet.add(f);
+          visit(mass*e.weight/total,depth+1,prefix+(bit===1?1:0),nextKept,nextJunk,shape*radix+codes.get(e.row)!);
+          if(!last)for(const f of e.mod.family)familySet.delete(f);rows.pop();
         }
+        trace.pop();
         return;
       }
-      let shape=0;for(const row of rows)shape=shape*radix+codes.get(row)!;
       let terminal=terminals.get(shape);
       if(!terminal){const kept=rows.filter(r=>r.mod!==fractureTarget&&isWanted(r)),keep=rows.flatMap((r,index)=>r.mod===fractureTarget||isWanted(r)?[index]:[]),cleanup=rows.flatMap((r,index)=>keep.includes(index)?[]:[{index,side:byId.get(r.mod)!.kind,names:kept.length?[byId.get(r.mod)!.kind==='prefix'?'Omen of Sinistral Annulment':'Omen of Dextral Annulment','Orb of Annulment']:['Orb of Annulment']}]);terminal={id:keep.map(i=>[rows[i].mod,rows[i].tier,rows[i].mod===fractureTarget].join(':')).sort().join('|'),keep,cleanup,valid:cleanup.every(r=>r.names.every(n=>price(n)!=null))};terminals.set(shape,terminal);}
       if(!terminal.valid)return;
@@ -121,7 +126,7 @@ function buildForTarget(input:PlanInput,state:ItemState,itemLevel:number,fractur
       };
       if(old){old.p+=witness;if(witness>old.witness){old.trace=makeTrace();old.witness=witness;}}else{const current:ItemState={...state,rarity:'Rare',mods:terminal.keep.map(i=>rows[i]).map(r=>r.mod===fractureTarget?{...r,fractured:true}:r)};edges.set(id,{p:witness,state:current,trace:makeTrace(),witness});}
     }
-    visit(1,0,seedPrefix,seedKept,seedJunkMask);
+    visit(1,0,seedPrefix,seedKept,seedJunkMask,seedShape);
     const names=Object.keys(quantities);if(edges.size)results.push({kind:'fracture',label:'Fracture early, then clear safe filler',names,cost:names.reduce((n,k)=>n+quantities[k]*price(k)!,0),edges:[...edges.values()],protection:1,quantities,risky:schedule.length+1});
   }
   return results;

@@ -1,3 +1,4 @@
+import {createSearchPlan,type MarketQuery} from './trade-search-plan';
 import {quoteRefreshBatches} from './quote-refresh';
 import {MarketCache,marketScopeKey} from './market-cache';
 import {matchesCompletion} from './completion';
@@ -90,7 +91,7 @@ export async function loadMarket(args: {
   const preparedTargets=targets.map(t=>{const tiers=args.completion?.sanctify&&t.rollFloor&&!t.exactTier?data.mods.find(m=>m.id===t.mod)!.tiers[variant]?.filter(r=>satisfiesPreparation({mod:t.mod,tier:r.tier},t,{data,variant,completion:args.completion})):[];return{...t,tier:tiers?.length?Math.max(...tiers.map(r=>r.tier)):t.tier,rollFloor:undefined};});
   const finishedTargets=args.completion?.sanctify?targets.map(t=>({...t,exactTier:false,rollFloor:args.completion!.sanctify!.finalFloors[t.mod]})):targets;
   // Validate all searches before issuing any price request.
-  const queries:{mode:'finished'|'partial'|'scratch';label:string;body:ReturnType<typeof makeQuery>;required?:Target[];fractured?:Target;fracturedTargets?:Target[]}[] = (['finished', 'partial', 'scratch'] as const).map(mode => ({ mode,label:mode as string, body: makeQuery(data, variant, baseName, itemLevel, mode==='finished'?finishedTargets:mode==='partial'?preparedTargets:targets, mappings, mode) }));
+  const queries:MarketQuery[] = (['finished', 'partial', 'scratch'] as const).map(mode => ({ mode,label:mode as string, body: makeQuery(data, variant, baseName, itemLevel, mode==='finished'?finishedTargets:mode==='partial'?preparedTargets:targets, mappings, mode) }));
   const acquired=targets.filter(t=>data.mods.find(m=>m.id===t.mod)?.section==='acquired');
   if(acquired.length){const body=makeQuery(data,variant,baseName,itemLevel,acquired,mappings,'partial');body.query.stats=makeQuery(data,variant,baseName,itemLevel,acquired,mappings,'finished').query.stats;if(body.query.stats.length)queries.push({mode:'partial',label:'Existing Berserking prefix',body,required:acquired});}
   if(args.objective&&args.objective!=='cost'){
@@ -104,7 +105,7 @@ export async function loadMarket(args: {
       const rarity=methodStartingRarity(data,variant,target);
       if(rarity==='magic'&&required.length>2)continue;
       if(rarity)body.query.filters.type_filters.filters.rarity.option=rarity;
-      queries.push({mode:'partial',label:'Prepare '+target.mod,body,required});
+      queries.push({mode:'partial',label:'Prepare '+target.mod,body,required,proofGroup:'near-finish'});
     }
     queries.push({mode:'scratch',label:'Magic bases',body:makeQuery(data,variant,baseName,itemLevel,targets,mappings,'scratch','magic')});
   }
@@ -122,7 +123,7 @@ export async function loadMarket(args: {
       const frozenTargets=[fractureSeed,target].map(t=>({...t,exactTier:false,rollFloor:args.completion!.sanctify!.finalFloors[t.mod]}));
       const body=makeQuery(data,variant,baseName,itemLevel,frozenTargets,mappings,'finished','normal','fractured');
       const name=target.mod===args.completion.sanctify.armourMod?'Armour':target.mod==='prefix-to-maximum-life'?'Life':target.mod==='suffix-to-chaos-resistance'?'Chaos resistance':'Armour applies to elemental damage';
-      if(body.query.stats.length===frozenTargets.length)queries.push({mode:'partial',label:'Fractured Melee + '+name,body,fractured:fractureSeed,fracturedTargets:frozenTargets});
+      if(body.query.stats.length===frozenTargets.length)queries.push({mode:'partial',label:'Fractured Melee + '+name,body,fractured:fractureSeed,fracturedTargets:frozenTargets,proofGroup:'paired-fractures'});
     }
   }
   if(args.catalystEstimates){
@@ -161,19 +162,21 @@ export async function loadMarket(args: {
     const bases=args.objective&&args.objective!=='cost'?[...baseCandidates.filter(c=>c.state.rarity==='Normal').slice(0,1),...baseCandidates.filter(c=>c.state.rarity==='Magic').slice(0,2)]:baseCandidates.slice(0,baseCandidates[0]?.state.rarity==='Magic'?3:1);
     return [...bases,...partial];
   };
-  for (const { mode, body, label,required,fractured,fracturedTargets } of queries) {
+  const searchPlan=createSearchPlan(queries,body=>requestTradeResultList(body as unknown as Parameters<typeof requestTradeResultList>[0],league,signal,{maxAgeMs:args.forceRefresh?0:undefined}),()=>assertActive(signal));
+  for (const query of queries) {
+    const {mode,body,label,required,fractured,fracturedTargets}=query;
     try {
     assertActive(signal);
     progress(`Checking ${mode === 'scratch' ? 'clean bases' : mode === 'partial' ? 'partial items' : 'finished items'} on trade…`);
     // The desktop proxy queues real requests; cached lookups do not borrow quota.
-    const search = await requestTradeResultList(body as unknown as Parameters<typeof requestTradeResultList>[0], league, signal);
+    const planned=await searchPlan.search(query),search=planned.result;
     searchObservedAt=search.observedAt&&search.observedAt>0&&search.observedAt<=Date.now()?Math.min(searchObservedAt,search.observedAt):0;
     assertActive(signal);
     const url = `https://${poeWebApi()}/trade2/search/poe2/${encodeURIComponent(league)}/${encodeURIComponent(search.id)}`;
-    links.push({ label, url });
+    links.push({ label:planned.combined?label+' (combined availability)':label, url });
     const rows:PricingResult[]=[];
     const sample=fracturedTargets?40:fractured&&fractured.mod===args.completion?.sanctify?.requiredFracture?60:label==='Required modifier before fracturing'?30:fractured?20:10;
-    for(let offset=0;offset<Math.min(sample,search.result.length);offset+=10){const ids=search.result.slice(offset,offset+10),missing=ids.filter(id=>!quotedListings.has(id));if(missing.length){assertActive(signal);for(const row of await requestResults(search.id,missing,{accountName:AppConfig().accountName,signal}))quotedListings.set(row.id,row);}rows.push(...ids.flatMap(id=>quotedListings.get(id)??[]));}
+    for(let offset=0;offset<Math.min(sample,search.result.length);offset+=10){const ids=search.result.slice(offset,offset+10),missing=ids.filter(id=>!quotedListings.has(id));if(missing.length){assertActive(signal);for(const row of await requestResults(search.id,missing,{accountName:AppConfig().accountName,signal,maxAgeMs:args.forceRefresh?0:undefined}))quotedListings.set(row.id,row);}rows.push(...ids.flatMap(id=>quotedListings.get(id)??[]));}
     for (const row of rows) {
       assertActive(signal);
       const price = toDivine(row);
