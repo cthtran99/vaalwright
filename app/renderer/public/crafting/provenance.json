@@ -1,0 +1,351 @@
+{
+  "index": {
+    "schema": 1,
+    "source_note": "Item class modifier data from poe2db (poe2db.tw; its wiki content is CC BY-NC-SA 3.0); modifier lines, affix names, base names and essence names are game text by Grinding Gear Games. Game-text rights remain with Grinding Gear Games; data attribution and terms are in LICENSE-DATA.md. Values are replaced by # and kept beside each line; hidden stats are left out.",
+    "classes": [
+      {
+        "class": "Gloves",
+        "file": "gloves.json",
+        "variants": [
+          "str",
+          "dex",
+          "int",
+          "str_dex",
+          "str_int",
+          "dex_int"
+        ]
+      },
+      {
+        "class": "Boots",
+        "file": "boots.json",
+        "variants": [
+          "str",
+          "dex",
+          "int",
+          "str_dex",
+          "str_int",
+          "dex_int"
+        ]
+      },
+      {
+        "class": "Helmets",
+        "file": "helmets.json",
+        "variants": [
+          "str",
+          "dex",
+          "int",
+          "str_dex",
+          "str_int",
+          "dex_int"
+        ]
+      },
+      {
+        "class": "Body Armours",
+        "file": "body-armours.json",
+        "variants": [
+          "str",
+          "dex",
+          "int",
+          "str_dex",
+          "str_int",
+          "dex_int",
+          "str_dex_int"
+        ]
+      },
+      {
+        "class": "Tower Shields",
+        "file": "tower-shields.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Crest Shields",
+        "file": "crest-shields.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Targes",
+        "file": "targes.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Quivers",
+        "file": "quivers.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Bucklers",
+        "file": "bucklers.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Foci",
+        "file": "foci.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Wands",
+        "file": "wands.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "One Hand Maces",
+        "file": "one-hand-maces.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "One Hand Swords",
+        "file": "one-hand-swords.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Daggers",
+        "file": "daggers.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Sceptres",
+        "file": "sceptres.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Spears",
+        "file": "spears.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Bows",
+        "file": "bows.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Staves",
+        "file": "staves.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Two Hand Maces",
+        "file": "two-hand-maces.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Two Hand Swords",
+        "file": "two-hand-swords.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Quarterstaves",
+        "file": "quarterstaves.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Crossbows",
+        "file": "crossbows.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Talismans",
+        "file": "talismans.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Traps",
+        "file": "traps.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Belts",
+        "file": "belts.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Amulets",
+        "file": "amulets.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Rings",
+        "file": "rings.json",
+        "variants": [
+          "all"
+        ]
+      },
+      {
+        "class": "Jewels",
+        "file": "jewels.json",
+        "variants": [
+          "ruby",
+          "emerald",
+          "sapphire",
+          "diamond",
+          "time-lost-ruby",
+          "time-lost-emerald",
+          "time-lost-sapphire",
+          "time-lost-diamond"
+        ]
+      }
+    ],
+    "patch": "1.0.1",
+    "weightPatch": "1.0.1.1",
+    "preparedFrom": "S-Borkowski/ExilePact2",
+    "referenceCommit": "ff84374d1d7b77e3588f58529e6c77a213d23ad3"
+  },
+  "files": [
+    {
+      "file": "gloves.json",
+      "sha256": "b00dea87c7649b0834165c1bfd5add3590c126efb0f212a91ca9004025ea72c4"
+    },
+    {
+      "file": "boots.json",
+      "sha256": "74ef4b003ed7e5f6cb5acdb88626ed4c2d3acda282a58283fc96f8594ae73269"
+    },
+    {
+      "file": "helmets.json",
+      "sha256": "af4877588951a04ef77bc1061c1db8b146946ea1ebffac19d5501cb843cb46bb"
+    },
+    {
+      "file": "body-armours.json",
+      "sha256": "3f59ac70cbea1ce29e5ef45e2ec93472d608f30eebf2a09ce5fa6d4c74566af5"
+    },
+    {
+      "file": "tower-shields.json",
+      "sha256": "fc0ec87a35cabe9ff77c1ba3c2f3e871f6bc92b49b6b950e04adef60242b27d7"
+    },
+    {
+      "file": "crest-shields.json",
+      "sha256": "de4deceb6d4d16e07e2fb3dc818957f23b5924df84b520e92328276c259f9819"
+    },
+    {
+      "file": "targes.json",
+      "sha256": "0474358d69eb707d9840eb26965130ee8e43c6c5d4f4915e8d5ce64bf9ca258f"
+    },
+    {
+      "file": "quivers.json",
+      "sha256": "ccb8edfc78757b4fc1b850c45d57a7aeeb52e2fb96609732ee1a250ca289ce52"
+    },
+    {
+      "file": "bucklers.json",
+      "sha256": "bfa43f1962c5c9b789a339eac56d63fc01511d9d41f2aad1d1de6bb7e52b4831"
+    },
+    {
+      "file": "foci.json",
+      "sha256": "bd1e8a86f857fdeaaed7054158ada09802fdeec4f2c6fa19d55b8e9ba370c6a4"
+    },
+    {
+      "file": "wands.json",
+      "sha256": "a00c5d75a725b944f5e6beaa640f4b9d7da9c006ddbd86ba2b1c13c9b3a6a762"
+    },
+    {
+      "file": "one-hand-maces.json",
+      "sha256": "2527d0ee64573828f1cc4e5d30c9acf4a79913ce3078d23949875868f4f8dcf7"
+    },
+    {
+      "file": "one-hand-swords.json",
+      "sha256": "d0f74a73babb8274c0de4fd6f990b51850c83e46610465fcce77dded8f507359"
+    },
+    {
+      "file": "daggers.json",
+      "sha256": "eebc8ffa3e8fde44df8203bf2115b1b676b353c3a7412d55cc8b71a51fd01573"
+    },
+    {
+      "file": "sceptres.json",
+      "sha256": "fb9e68925e1b69304235856fbd1295cef8587997d5096fd8c372393ed6d95409"
+    },
+    {
+      "file": "spears.json",
+      "sha256": "1094b1910c56a7a8c1a16716279f11b616cccf1224eff78d5d2592b312bac4d8"
+    },
+    {
+      "file": "bows.json",
+      "sha256": "5707b905980ce171573333b21b40e7b82b490a268560b1a0fcf7f2645adcd004"
+    },
+    {
+      "file": "staves.json",
+      "sha256": "3f7b240ace1ec16d054fef6f7dc0eb5c5e958af44744c4fa84ef0792b43cdc08"
+    },
+    {
+      "file": "two-hand-maces.json",
+      "sha256": "cd0bf2df762824a901e6130125d769c6550957d7fc034c66b72603298537e9a4"
+    },
+    {
+      "file": "two-hand-swords.json",
+      "sha256": "ed0e9f2e0d0080ebe1e757c1d47f2a7370b9ca6426c91e704e46450732f8aa03"
+    },
+    {
+      "file": "quarterstaves.json",
+      "sha256": "7a7bd3fe09becf69c1216a321e533ae73dbc9b34ca2d0240afefec35998423ad"
+    },
+    {
+      "file": "crossbows.json",
+      "sha256": "f07d76959106d49f43a1582943f1c3eb608c213446c5781cb56f8e8a6051be5c"
+    },
+    {
+      "file": "talismans.json",
+      "sha256": "825c63afce1c469fb70b86d6ef79866f3fc7fd2a837e3f62ccb73e877aa6719f"
+    },
+    {
+      "file": "traps.json",
+      "sha256": "3e77a50b2fc20c1559193542eeb45c048f49b02835f3c46bee549b42f6b4a7dc"
+    },
+    {
+      "file": "belts.json",
+      "sha256": "dfa69ccfada09711f231cfefd7001bbd3718296ef4d72fbb92e115bdcb12ba06"
+    },
+    {
+      "file": "amulets.json",
+      "sha256": "40799c2f24bfdc451b4f8b1717c85ea523b1c598551ad32a1524ed7bc746f559"
+    },
+    {
+      "file": "rings.json",
+      "sha256": "54d00c6853f804b280ebeb84e8390de661c94863147cd3b6bbf75a66d8b19178"
+    },
+    {
+      "file": "jewels.json",
+      "sha256": "9b9d816e046ec5df043610b762b93e5b3ac217a77eec02e9cf5bc8dcb3cc046e"
+    }
+  ],
+  "weightsNote": "Spawn weights from Craft of Exile 2 (https://beta.craftofexile.com/?game=poe2, read 2026-12-24; the site's version: data patch 1.0.1.1) for tiers of the ordinary pool that poe2db shows only its placeholder weight 1 for, or an older weight a game patch has since changed, one row per tier, written by `py -3 -m tools.crafting_helper.weight_overrides import`. weight is the site's value, poe2db the value poe2db shows (1, or its older real weight on a row with patch). The site credits community-gathered data for its Path of Exile 2 weights; whether a weight holds in the game is not established. 1371 rows; 85 of them, in 52 modifier entries, are flagged estimate: every looked-up tier of the modifier in that pool reads 500 and poe2db weighs that modifier 500 in no other pool, possibly the site's flat default. 0 looked-up rows had no usable value and are left out. 41 rows carry patch: the patch's notes, named under patches, state a new frequency for the modifier, and the site's weight is exactly poe2db's older one changed by that percentage."
+}

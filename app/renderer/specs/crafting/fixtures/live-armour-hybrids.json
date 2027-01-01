@@ -1,0 +1,391 @@
+[
+  {
+    "id": "fixture-item-006",
+    "item": {
+      "realm": "poe2",
+      "verified": true,
+      "w": 2,
+      "h": 2,
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvQmFzZXR5cGVzL0dsb3Zlc1N0cjA2IiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/20c9cbb22c/GlovesStr06.png",
+      "league": "Conquerors of Wraeclast",
+      "id": "fixture-item-006",
+      "name": "",
+      "typeLine": "Octopus' Massive Mitts",
+      "baseType": "Massive Mitts",
+      "rarity": "Magic",
+      "ilvl": 81,
+      "identified": true,
+      "properties": [
+        {
+          "name": "Gloves",
+          "values": [],
+          "displayMode": 0,
+          "type": 109
+        },
+        {
+          "name": "[Armour]",
+          "values": [
+            [
+              "256",
+              1
+            ]
+          ],
+          "displayMode": 0,
+          "type": 16
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Level",
+          "values": [
+            [
+              "80",
+              0
+            ]
+          ],
+          "displayMode": 0,
+          "type": 62
+        },
+        {
+          "name": "[Strength|Str]",
+          "values": [
+            [
+              "101",
+              0
+            ]
+          ],
+          "displayMode": 1,
+          "type": 63
+        }
+      ],
+      "explicitMods": [
+        {
+          "description": "37% increased [Armour|Armour]",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_1062208444",
+          "mods": [
+            {
+              "name": "Octopus'",
+              "tier": "P2",
+              "level": 60,
+              "magnitudes": [
+                {
+                  "min": "33",
+                  "max": "38"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+38 to maximum Life",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3299347043",
+          "mods": [
+            {
+              "name": "Octopus'",
+              "tier": "P2",
+              "level": 60,
+              "magnitudes": [
+                {
+                  "min": "33",
+                  "max": "41"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "frameType": 1,
+      "frameTypeId": "Magic",
+      "extended": {
+        "ar": 307,
+        "ar_aug": true,
+        "hashes": {
+          "explicit": [
+            [
+              "explicit.stat_1062208444",
+              [
+                0
+              ]
+            ],
+            [
+              "explicit.stat_3299347043",
+              [
+                0
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "fixture-item-008",
+    "item": {
+      "realm": "poe2",
+      "verified": true,
+      "w": 2,
+      "h": 2,
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvQmFzZXR5cGVzL0dsb3Zlc1N0cjA2IiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/20c9cbb22c/GlovesStr06.png",
+      "league": "Conquerors of Wraeclast",
+      "id": "fixture-item-008",
+      "fractured": true,
+      "sockets": [
+        {
+          "group": 0,
+          "type": "rune"
+        }
+      ],
+      "name": "Damnation Knuckle",
+      "typeLine": "Massive Mitts",
+      "baseType": "Massive Mitts",
+      "rarity": "Rare",
+      "ilvl": 82,
+      "identified": true,
+      "properties": [
+        {
+          "name": "Gloves",
+          "values": [],
+          "displayMode": 0,
+          "type": 109
+        },
+        {
+          "name": "[Armour]",
+          "values": [
+            [
+              "264",
+              1
+            ]
+          ],
+          "displayMode": 0,
+          "type": 16
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Level",
+          "values": [
+            [
+              "80",
+              0
+            ]
+          ],
+          "displayMode": 0,
+          "type": 62
+        },
+        {
+          "name": "[Strength|Str]",
+          "values": [
+            [
+              "101",
+              0
+            ]
+          ],
+          "displayMode": 1,
+          "type": 63
+        }
+      ],
+      "explicitMods": [
+        {
+          "description": "41% increased [Armour|Armour]",
+          "flags": {
+            "fractured": true,
+            "forgemarked": true
+          },
+          "domain": "fractured",
+          "hash": "stat.fractured.stat_1062208444",
+          "mods": [
+            {
+              "name": "Crocodile's",
+              "tier": "P1",
+              "level": 78,
+              "magnitudes": [
+                {
+                  "min": "39",
+                  "max": "42"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+45 to maximum Life",
+          "flags": {
+            "fractured": true,
+            "forgemarked": true
+          },
+          "domain": "fractured",
+          "hash": "stat.fractured.stat_3299347043",
+          "mods": [
+            {
+              "name": "Crocodile's",
+              "tier": "P1",
+              "level": 78,
+              "magnitudes": [
+                {
+                  "min": "42",
+                  "max": "49"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+79 to maximum Mana",
+          "flags": {
+            "fractured": true,
+            "forgemarked": true
+          },
+          "domain": "fractured",
+          "hash": "stat.fractured.stat_1050105434",
+          "mods": [
+            {
+              "name": "Aqua",
+              "tier": "P4",
+              "level": 38,
+              "magnitudes": [
+                {
+                  "min": "65",
+                  "max": "79"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+2 to Level of all [Melee|Melee] Skills",
+          "flags": {
+            "fractured": true,
+            "forgemarked": true
+          },
+          "domain": "fractured",
+          "hash": "stat.fractured.stat_9187492",
+          "mods": [
+            {
+              "name": "of Dueling",
+              "tier": "S1",
+              "level": 41,
+              "magnitudes": [
+                {
+                  "min": "2",
+                  "max": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+297 to [Accuracy|Accuracy] Rating",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_803737631",
+          "mods": [
+            {
+              "name": "Hunter's",
+              "tier": "P3",
+              "level": 58,
+              "magnitudes": [
+                {
+                  "min": "237",
+                  "max": "346"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+44% to [Resistances|Fire Resistance]",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_3372524247",
+          "mods": [
+            {
+              "name": "of Tzteosh",
+              "tier": "S1",
+              "level": 82,
+              "magnitudes": [
+                {
+                  "min": "41",
+                  "max": "45"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": "+23% to [Resistances|Cold Resistance]",
+          "domain": "explicit",
+          "hash": "stat.explicit.stat_4220027924",
+          "mods": [
+            {
+              "name": "of the Yeti",
+              "tier": "S5",
+              "level": 38,
+              "magnitudes": [
+                {
+                  "min": "21",
+                  "max": "25"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "forgemarked": true,
+      "frameType": 2,
+      "frameTypeId": "Rare",
+      "socketedItems": [],
+      "extended": {
+        "ar": 316,
+        "ar_aug": true,
+        "hashes": {
+          "explicit": [
+            [
+              "explicit.stat_803737631",
+              [
+                0
+              ]
+            ],
+            [
+              "explicit.stat_3372524247",
+              [
+                2
+              ]
+            ],
+            [
+              "explicit.stat_4220027924",
+              [
+                1
+              ]
+            ]
+          ],
+          "fractured": [
+            [
+              "fractured.stat_1062208444",
+              [
+                1
+              ]
+            ],
+            [
+              "fractured.stat_3299347043",
+              [
+                1
+              ]
+            ],
+            [
+              "fractured.stat_1050105434",
+              [
+                2
+              ]
+            ],
+            [
+              "fractured.stat_9187492",
+              [
+                0
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  }
+]

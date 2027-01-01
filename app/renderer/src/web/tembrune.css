@@ -1,0 +1,127 @@
+#app.tembrune-app{--t-ink:#e7e2d6;--t-muted:#99aaa4;--t-bg:#111817;--t-panel:#192220;--t-raised:#202d29;--t-line:#35443e;--t-copper:#d1a07a;--t-blue:#a6bbee;font-family:'Segoe UI',sans-serif;color:var(--t-ink)}
+#app.tembrune-app button,#app.tembrune-app input,#app.tembrune-app select,#app.tembrune-app textarea{font-family:'Segoe UI',sans-serif}
+#app.tembrune-app :focus-visible{outline:2px solid #e3b28a!important;outline-offset:3px}
+#app.tembrune-app .bg-gray-800{background-color:var(--t-panel)}
+#app.tembrune-app .bg-gray-900{background-color:var(--t-bg)}
+#app.tembrune-app .bg-gray-700{background-color:var(--t-raised)}
+#app.tembrune-app .text-gray-200,#app.tembrune-app .text-gray-100{color:var(--t-ink)}
+#app.tembrune-app .btn{border:1px solid var(--t-line);border-radius:5px;background:var(--t-raised);color:var(--t-ink);padding:7px 10px}
+#app.tembrune-app .btn:hover{border-color:var(--t-copper)}
+#app.tembrune-app .workbench{font:13px 'Segoe UI',sans-serif;background:var(--t-bg);color:var(--t-ink);border-color:var(--t-line)}
+#app.tembrune-app .workbench button,#app.tembrune-app .workbench input,#app.tembrune-app .workbench select,#app.tembrune-app .workbench textarea{font:12px 'Segoe UI',sans-serif;color:var(--t-ink);border-color:var(--t-line);border-radius:5px;background:#121b18;box-shadow:none;padding:7px 10px;min-height:32px}
+#app.tembrune-app .workbench button{background:#24312b}
+#app.tembrune-app .workbench button:hover:not(:disabled){background:#304039;border-color:#789184;color:#fff5e7}
+#app.tembrune-app .workbench button.primary{background:#d1a07a;color:#1c201b;border-color:#d1a07a;font-weight:650}
+#app.tembrune-app .workbench button.primary:hover:not(:disabled){background:#e0b48d;border-color:#e0b48d}
+#app.tembrune-app .workbench .tembrune-commandbar{background:#17211d;border-bottom:1px solid #425247;padding:13px 20px;gap:14px;min-height:78px}
+#app.tembrune-app .workbench .brand{display:flex;align-items:center;gap:12px;font:25px Georgia,serif;color:#ede4ce;letter-spacing:-.5px}
+#app.tembrune-app .brand>img{width:42px;height:42px;flex:none}
+#app.tembrune-app .workbench .brand small{font:9px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:1.8px;color:#9daf9e;margin-top:7px}
+#app.tembrune-app .workspace-switch{display:flex;align-self:stretch;align-items:center;gap:3px;margin-left:24px}
+#app.tembrune-app .workspace-switch button{border:0;border-radius:0;background:none;color:#a9b8aa;padding:12px 10px}
+#app.tembrune-app .workspace-switch button.active{color:#e3bc96;border-bottom:2px solid #d1a07a}
+#app.tembrune-app .workbench .shortcut{display:flex;flex-direction:column;gap:5px;align-items:center;color:#94a99b;margin-left:auto;margin-right:0;font-size:10px}
+#app.tembrune-app .workbench .shortcut kbd{margin:0}
+#app.tembrune-app .workbench header .league{margin-left:0;width:170px}
+#app.tembrune-app .workbench header .close{color:#9eafa2;background:none;border:0}
+#app.tembrune-app .workbench .bookmark-bar{background:#111a16;border-bottom:1px solid var(--t-line);padding:0 20px;min-height:48px}
+#app.tembrune-app .workbench .bookmark-tabs button{border-radius:0;border:0;background:transparent;color:#9eafa2;padding:15px 14px;font-size:11px}
+#app.tembrune-app .workbench .bookmark-tabs button.active{color:#e8d7bb;background:#1e2a23;border-bottom:2px solid #a6be9d}
+#app.tembrune-app .workbench .bookmark-actions button{min-height:28px;padding:5px 12px;font-size:11px}
+#app.tembrune-app .workbench .body>aside{background:#151f19;border-color:var(--t-line);width:330px;min-width:300px}
+#app.tembrune-app .workbench .body>main{background:#101813;padding:26px 30px}
+#app.tembrune-app .workbench h1,#app.tembrune-app .workbench h2,#app.tembrune-app .workbench h3{font-family:Georgia,serif;text-transform:none;letter-spacing:0;color:#e8ddc5}
+#app.tembrune-app .workbench .item-title{padding:20px;border-color:var(--t-line);background:#1c2920}
+#app.tembrune-app .workbench .item-title h2{font-size:22px}
+#app.tembrune-app .workbench .section-title{color:#d1bda0;font:10px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:1.5px;border-color:var(--t-line)}
+#app.tembrune-app .workbench .affix-heading{color:#97ad9b;font:11px 'Segoe UI',sans-serif;border-color:var(--t-line)}
+#app.tembrune-app .workbench .target{border-color:#2d3c31;padding:12px 15px;font:12px/1.7 'Segoe UI',sans-serif}
+#app.tembrune-app .workbench .target-label{color:var(--t-blue)}
+#app.tembrune-app .workbench .target select{width:62px;padding:5px;font-size:10px}
+#app.tembrune-app .workbench .mod-list>button{border:0;border-bottom:1px solid #2b382e;border-radius:0;background:transparent;text-align:left;color:#afc4bb}
+#app.tembrune-app .workbench .options{border-color:var(--t-line)}
+#app.tembrune-app .workbench .cost-strip{background:#19281e;border-color:#4c6551;border-radius:8px;overflow:hidden;margin:20px 0 25px}
+#app.tembrune-app .workbench .cost-strip>div{border-color:#3d5140;padding:20px 23px}
+#app.tembrune-app .workbench .cost-strip small{font:10px 'Segoe UI',sans-serif;letter-spacing:1px;color:#9eaf9e}
+#app.tembrune-app .workbench .cost-strip strong{font:31px Georgia,serif;color:#e5c39c}
+#app.tembrune-app .workbench .cost-strip span{font:11px/1.5 'Segoe UI',sans-serif;color:#a0b1a3}
+#app.tembrune-app .workbench .safety-notice,#app.tembrune-app .workbench .source-target{border-radius:6px;border-color:#4c5942;background:#1c271c;color:#bac7ad}
+#app.tembrune-app .workbench .safety-notice.random{border-left:3px solid #c99764;border-color:#66553e;background:#27251a}
+#app.tembrune-app .workbench .safety-notice strong{font:15px Georgia,serif;color:#dfc29b}
+#app.tembrune-app .workbench .safety-notice span{color:#b9b8a3}
+#app.tembrune-app .workbench .source-target strong{font:16px Georgia,serif;color:#dfc29b}
+#app.tembrune-app .workbench .craft-step{border-color:#394a3d;border-radius:6px;background:#18231b}
+#app.tembrune-app .workbench .step-number{border-color:#546c50;color:#d7c29d;background:#223328}
+#app.tembrune-app .workbench .craft-step .chance{color:#b4cea7}
+#app.tembrune-app .workbench .craft-step .currency{font-variant-numeric:tabular-nums}
+#app.tembrune-app .workbench footer{background:#131e16;border-color:var(--t-line);font:10px 'Segoe UI',sans-serif;color:#849d8b;padding:10px 20px}
+#app.tembrune-app .workbench footer>span:first-child{color:#c7a17a;letter-spacing:2px}
+#app.tembrune-app .workbench footer small{color:#7d9786}
+#app.tembrune-app .workbench kbd{font:10px Consolas,monospace;border-color:#435447;border-radius:3px;background:#101b13;color:#b3c1ad}
+#app.tembrune-app .preservation-proof{margin-bottom:22px;border:1px solid #4a6650;border-radius:8px;overflow:hidden;background:#18291e}
+#app.tembrune-app .preservation-proof>div{padding:19px 22px;border-bottom:1px solid #3a5140}
+#app.tembrune-app .preservation-proof>div>small{font-size:9px;letter-spacing:2px;color:#c7ac81}
+#app.tembrune-app .preservation-proof h2{font-size:23px;margin:7px 0}
+#app.tembrune-app .preservation-proof p{font-size:12px;line-height:1.7;color:#adc1af;margin:8px 0 0}
+#app.tembrune-app .preservation-proof table{width:100%;border-collapse:collapse;font:11px/1.5 'Segoe UI',sans-serif}
+#app.tembrune-app .preservation-proof th,#app.tembrune-app .preservation-proof td{padding:11px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #2e4835}
+#app.tembrune-app .preservation-proof thead{color:#a5b698;background:#1e3224}
+#app.tembrune-app .preservation-proof tbody th{font-weight:500;color:#d2dcc8;width:28%}
+#app.tembrune-app .preservation-proof tbody td:last-child{color:#c4dbb2}
+#app.tembrune-app .preservation-proof td small{display:block;color:#8da48e;font:10px/1.6 'Segoe UI',sans-serif;margin-top:4px}
+#app.tembrune-app .build-profile{background:#101813;color:#c5d1bf;font:12px 'Segoe UI',sans-serif;padding:28px 32px}
+#app.tembrune-app .profile-title h2{font:27px Georgia,serif;color:#e4d5b9;max-width:760px;line-height:1.35}
+#app.tembrune-app .profile-title small{color:#aa9a77;letter-spacing:1.5px;text-transform:uppercase;font:9px 'Segoe UI',sans-serif}
+#app.tembrune-app .profile-controls{border-color:#384b3a;background:#19281d;border-radius:6px;padding:15px;margin-top:20px}
+#app.tembrune-app .equipment-card{background:#18251b;border:1px solid #354b37;border-radius:8px;box-shadow:none}
+#app.tembrune-app .equipment-card header{background:#203021;border:0;border-bottom:1px solid #3c513c;padding:17px;min-height:100px}
+#app.tembrune-app .equipment-card h3{color:#dfcca5;font:20px Georgia,serif}
+#app.tembrune-app .equipment-card .build-mods{font:12px/1.7 'Segoe UI',sans-serif;color:#a5bbed;padding:16px}
+#app.tembrune-app .equipment-card .item-status{font:9px 'Segoe UI',sans-serif;letter-spacing:.6px;border-radius:3px;padding:4px 7px;background:#2a4030;color:#b2cfa3}
+#app.tembrune-app .equipment-card .item-status.review{background:#493c25;color:#dfc29b}
+#app.tembrune-app .piece-guide{border-color:#334b36;color:#adc2ad;font:11px/1.7 'Segoe UI',sans-serif}
+#app.tembrune-app .library-panel,#app.tembrune-app .save-dialog{background:#18261c;border-color:#5f7250;border-radius:8px;color:#c9d1bc;font-family:'Segoe UI',sans-serif}
+#app.tembrune-app #price-window{border:1px solid #59634e;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px #0009;margin:18px 12px;max-height:calc(100% - 36px);background:#172019}
+#app.tembrune-app #price-window .tembrune-titlebar{background:#1d2d20;border-color:#75634b}
+#app.tembrune-app #price-window .craft-actions{display:flex;gap:8px;padding:12px 15px;border-bottom:1px solid #3a4c38;background:#1b2a1e}
+#app.tembrune-app #price-window .craft-actions button{font:11px 'Segoe UI',sans-serif;padding:8px 12px;border:1px solid #597053;border-radius:5px;color:#cbd8bd;background:#273c29}
+#app.tembrune-app #price-window .craft-actions .plan-crafting{background:#cba078;color:#1b251c;border-color:#cba078}
+#app.tembrune-app #price-window table{font:12px 'Segoe UI',sans-serif}
+#app.tembrune-app #price-window tbody tr{background:transparent;border-bottom:1px solid #30432e}
+#app.tembrune-app #price-window tbody tr:hover{background:#263a29}
+#app.tembrune-app .tembrune-quote-footnote{font:10px/1.6 'Segoe UI',sans-serif;color:#8ca184;border-top:1px solid #354a31;margin-top:14px;padding-top:12px}
+#app.tembrune-app .tembrune-settings-heading{display:flex;align-items:center;gap:13px;padding:17px 22px;background:#203020;border:1px solid #506345;border-bottom:0;color:#e5d9bd;border-radius:9px 9px 0 0}
+#app.tembrune-app .tembrune-settings-heading strong{font:25px Georgia,serif}
+#app.tembrune-app .tembrune-settings-heading small{display:block;color:#9eb18e;font:10px 'Segoe UI',sans-serif;letter-spacing:1px;margin-top:5px}
+#app.tembrune-app .tembrune-mini-mark{font:30px Georgia,serif;color:#d1a07a;border:1px solid #6d7455;padding:3px 12px;border-radius:5px}
+@media(max-width:1100px){#app.tembrune-app .workspace-switch{margin-left:0}#app.tembrune-app .workbench .tembrune-commandbar{gap:8px;padding:10px 14px}#app.tembrune-app .workbench .brand{font-size:22px}#app.tembrune-app .workbench .shortcut{display:none}#app.tembrune-app .workbench header .league{width:145px}#app.tembrune-app .workbench .body>aside{width:300px;min-width:275px}}
+@media(max-width:850px){#app.tembrune-app .workbench .tembrune-commandbar{flex-wrap:wrap}#app.tembrune-app .workspace-switch{margin-right:auto}#app.tembrune-app .workbench header .league{margin-left:0;width:165px}#app.tembrune-app .workbench .body>main{padding:18px}#app.tembrune-app .workbench .cost-strip>div{padding:13px}#app.tembrune-app .workbench .cost-strip strong{font-size:24px}#app.tembrune-app .preservation-proof th,#app.tembrune-app .preservation-proof td{padding:9px;font-size:10px}#app.tembrune-app .workbench footer>span:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){#app.tembrune-app *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+#app.tembrune-app .preservation-proof summary{cursor:pointer;padding:15px 18px;list-style:revert;color:#c9ac8b;font-size:12px}
+#app.tembrune-app .preservation-proof summary span{display:block;color:#a4b3a5;font-size:11px;margin-top:6px;line-height:1.6}
+#app.tembrune-app .sequence .miss-note{color:#dbb48d;border-left:2px solid #8d6849;padding-left:9px;margin:10px 0}
+
+#app.tembrune-app .workbench *{font-family:'Segoe UI',sans-serif}
+#app.tembrune-app .workbench h2,#app.tembrune-app .workbench .brand,#app.tembrune-app .workbench .cost-strip strong{font-family:Georgia,serif}
+#app.tembrune-app .font-poe,#app.tembrune-app .font-poe-sc{font-family:'Segoe UI',sans-serif}
+#app.tembrune-app .preservation-proof summary{letter-spacing:0;text-transform:none;line-height:1.6}
+#app.tembrune-app .preservation-proof summary strong{font-weight:600}
+#app.tembrune-app .workbench .planning-goal{font-size:12px}
+#app.tembrune-app .workbench .goal h3{font-size:14px;font-weight:500;line-height:1.6}
+#app.tembrune-app .workbench .mod-kind{font-size:10px;letter-spacing:.5px;color:#b9c9b7}
+#app.tembrune-app .workbench .sequence-head{background:#223027;color:#c0b292;border-color:#3d5041;font-size:11px}
+#app.tembrune-app .workbench .craft-step .number{border-radius:50%;width:27px;height:27px;background:#15211a;border-color:#678064;font-size:12px;color:#d0b18e}
+#app.tembrune-app .workbench .source-target p{font-size:12px;line-height:1.7}
+#app.tembrune-app .workbench .safety-notice span{font-size:12px;line-height:1.6}
+
+#app.tembrune-app .tembrune-quote-item{display:flex;align-items:center;gap:14px;padding:17px 20px;border-bottom:1px solid #3d4c3b;background:#19271d}
+#app.tembrune-app .tembrune-quote-item strong{display:block;font:19px Georgia,serif;color:#e7c795;margin-bottom:5px}
+#app.tembrune-app .tembrune-quote-item span{font:11px 'Segoe UI',sans-serif;color:#a6b8a0}
+#app.tembrune-app #price-window [class*=font-poe]{font-family:'Segoe UI',sans-serif}
+
+#app.tembrune-app .preferences-panel{inset:32px auto auto 50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px));height:min(740px,calc(100vh - 64px));max-width:none;max-height:none;border:1px solid #65715b;border-radius:12px;box-shadow:0 20px 80px #0009;animation:none}
+#app.tembrune-app .preferences-panel button,#app.tembrune-app .preferences-panel label,#app.tembrune-app .preferences-panel p{font-family:'Segoe UI',sans-serif}
+#app.tembrune-app .preferences-panel input,#app.tembrune-app .preferences-panel select{border:1px solid #455343;border-radius:4px;background:#132018;color:#dfdfcf}
+
+@media(max-width:850px){#app.tembrune-app .workbench .tembrune-commandbar{position:relative;padding-right:32px}#app.tembrune-app .workbench .tembrune-commandbar>.close{position:absolute;right:5px;top:7px;padding:0;min-height:20px}#app.tembrune-app .workbench .brand{font-size:21px;gap:8px}#app.tembrune-app .workbench .brand>img{width:32px;height:32px}#app.tembrune-app .workbench .brand small{font-size:8px;letter-spacing:1px}#app.tembrune-app .workspace-switch button{font-size:11px;padding:10px 7px}#app.tembrune-app .workbench header .league{width:135px}}

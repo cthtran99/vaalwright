@@ -1,0 +1,40 @@
+<template>
+  <section class="library-panel" aria-label="Craft library">
+    <div class="library-heading"><h2>Craft library</h2><button @click="$emit('close')" aria-label="Close craft library">×</button></div>
+    <form class="build-import" @submit.prevent="importLink"><label>Mobalytics build link<input v-model="link" type="url" placeholder="https://mobalytics.gg/poe-2/builds/…" required aria-label="Mobalytics build link" /></label><button :disabled="importBusy">{{ importBusy?'Importing…':'Import build' }}</button><small v-if="importBusy">{{ importStatus }}</small></form>
+    <div class="folder-picker"><label>Folder<select v-model="selectedFolder" aria-label="Library folder"><option value="">All saved crafts</option><option v-for="folder in folders" :key="folder.id" :value="folder.id">{{ path(folder.id) }}</option><option value="trash">Archived entries</option></select></label><button @click="editingFolder={id:'',name:'',parentId:selectedFolder&&selectedFolder!=='trash'?selectedFolder:null}">New folder</button></div>
+    <form v-if="editingFolder" class="folder-editor" @submit.prevent="saveFolder"><label>Folder name<input v-model="editingFolder.name" required maxlength="180" aria-label="Folder name" /></label><label>Inside<select v-model="editingFolder.parentId" aria-label="Parent folder"><option :value="null">Library root</option><option v-for="f in folders.filter(f=>f.id!==editingFolder!.id)" :key="f.id" :value="f.id">{{ path(f.id) }}</option></select></label><button>Save folder</button><button type="button" @click="editingFolder=null">Cancel</button></form>
+    <div v-if="selectedFolder&&selectedFolder!=='trash'" class="folder-actions"><button @click="editFolder">Rename / move folder</button><button @click="act({type:'archive',id:selectedFolder});selectedFolder=''">Archive folder</button></div>
+    <div class="library-section">Build profiles</div>
+    <button v-for="profile in profiles" :key="profile.id" class="profile-entry" @click="$emit('profile',profile.id)"><span>{{ state.folders.find(f=>f.id===profile.folderId)?.name||profile.build.name }}</span><small>{{ profile.build.author }} · {{ profile.variants.length }} variants</small></button>
+    <p v-if="!profiles.length" class="library-hint">Import a Mobalytics build to keep its equipment and per-item crafting guides together.</p>
+    <div class="library-section">Saved simulations</div><input v-model="search" type="search" placeholder="Find a saved craft…" aria-label="Find saved craft" />
+    <article v-for="craft in crafts" :key="craft.id" class="saved-entry">
+      <button class="open-craft" @click="$emit('craft',craft.id)"><GameIcon :name="craft.snapshot.baseName" /><span>{{ craft.name }}<small>{{ path(craft.folderId)||'Library root' }} · {{ new Date(craft.updatedAt).toLocaleDateString() }}<b v-if="state.drafts[craft.id]"> · unsaved changes</b></small></span></button>
+      <div class="entry-actions"><button v-if="selectedFolder!=='trash'" @click="$emit('edit',craft.id)">Rename / move</button><button @click="act({type:selectedFolder==='trash'?'restore':'archive',id:craft.id})">{{ selectedFolder==='trash'?'Restore':'Archive' }}</button></div>
+    </article>
+    <template v-if="selectedFolder==='trash'"><div v-for="f in state.folders.filter(f=>f.archived)" :key="f.id" class="entry-actions"><span>{{ f.name }}</span><button @click="act({type:'restore',id:f.id})">Restore folder</button></div></template>
+    <p v-if="!crafts.length" class="library-hint">{{ selectedFolder==='trash'?'Archived entries can be restored here.':'Save a simulation to keep its targets, starting item, settings and price snapshot.' }}</p>
+  </section>
+</template>
+<script setup lang="ts">
+import {computed,ref} from 'vue';
+import type {CraftLibrary,LibraryAction} from '../../../../shared/craft-library';
+import {folderPath,isArchived} from '../../../../shared/craft-library';
+import GameIcon from './GameIcon.vue';
+const props=defineProps<{state:CraftLibrary;importBusy:boolean;importStatus:string}>();
+const emit=defineEmits<{(event:'close'):void;(event:'craft',id:string):void;(event:'profile',id:string):void;(event:'edit',id:string):void;(event:'action',action:LibraryAction):void;(event:'import',link:string,parent:string|null):void}>();
+const link=ref(''),search=ref(''),selectedFolder=ref(''),editingFolder=ref<{id:string;name:string;parentId:string|null}|null>(null);
+const path=(id:string|null)=>folderPath(props.state,id);
+const folders=computed(()=>props.state.folders.filter(f=>!f.archived&&!isArchived(props.state,f.parentId)).sort((a,b)=>path(a.id).localeCompare(path(b.id))));
+function descendant(id:string|null){if(!selectedFolder.value)return true;let next=id;const seen=new Set<string>();while(next&&!seen.has(next)){if(next===selectedFolder.value)return true;seen.add(next);next=props.state.folders.find(f=>f.id===next)?.parentId??null;}return false;}
+const crafts=computed(()=>props.state.crafts.filter(c=>(selectedFolder.value==='trash'?!!c.archived||isArchived(props.state,c.folderId):!c.archived&&!isArchived(props.state,c.folderId)&&descendant(c.folderId))&&c.name.toLowerCase().includes(search.value.toLowerCase())).sort((a,b)=>b.updatedAt-a.updatedAt));
+const profiles=computed(()=>props.state.profiles.filter(p=>!p.archived&&!isArchived(props.state,p.folderId)&&selectedFolder.value!=='trash'&&descendant(p.folderId)));
+const act=(action:LibraryAction)=>emit('action',action);
+function editFolder(){const f=props.state.folders.find(f=>f.id===selectedFolder.value);if(f)editingFolder.value={id:f.id,name:f.name,parentId:f.parentId};}
+function saveFolder(){if(editingFolder.value){act({type:'folder',...editingFolder.value,id:editingFolder.value.id||crypto.randomUUID()});editingFolder.value=null;}}
+function importLink(){if(link.value.trim())emit('import',link.value.trim(),selectedFolder.value&&selectedFolder.value!=='trash'?selectedFolder.value:null);}
+</script>
+<style scoped>
+.library-panel{position:absolute;right:14px;top:130px;bottom:14px;width:440px;max-width:calc(100% - 28px);z-index:30;overflow:auto;padding:18px;background:#100e0b;border:1px solid #806334;box-shadow:0 14px 50px #000b;color:#cabb9d;font:13px Fontin,serif}.library-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}.library-heading h2{font:20px FontinSmallCaps,serif;color:#dfc18c;margin:0}.library-panel button{border:1px solid #5b4930;background:#211b12;color:#cfb584;padding:7px 10px;cursor:pointer;font:12px Fontin,serif}.library-panel button:disabled{opacity:.5}.library-panel input,.library-panel select{width:100%;min-width:0;border:1px solid #54442d;color:#d1c2a2;background:#080807;padding:8px;font:12px Fontin,serif;box-sizing:border-box;margin:5px 0 8px}.library-panel label{display:block;color:#b5a07a;font:11px FontinSmallCaps,serif}.build-import{margin:17px 0;padding-bottom:16px;border-bottom:1px solid #4e3e29}.build-import small{display:block;margin-top:8px;color:#b9a174}.folder-picker{display:flex;align-items:center;gap:10px}.folder-picker label{flex:1;min-width:0}.folder-editor{border:1px solid #655032;padding:10px;margin:10px 0}.folder-editor button{margin-right:8px}.folder-actions,.entry-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0 9px}.library-section{margin:19px 0 10px;padding-bottom:7px;border-bottom:1px solid #4d3d28;color:#d5ba86;font:14px FontinSmallCaps,serif}.profile-entry{display:block;width:100%;text-align:left;margin-bottom:6px}.profile-entry small,.open-craft small{display:block;font:10px Arial,sans-serif;color:#938773;margin-top:6px;line-height:1.5}.open-craft small b{font-weight:400;color:#caa56c}.saved-entry{padding:10px 0;border-bottom:1px solid #30291e}.library-panel .open-craft{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:0;background:none;padding:4px 0}.open-craft span{min-width:0;overflow-wrap:anywhere}.entry-actions button{font-size:10px;padding:4px 7px}.library-hint{font:11px Arial,sans-serif;line-height:1.6;color:#8d8270}@media(max-width:900px){.library-panel{top:112px}}
+</style>

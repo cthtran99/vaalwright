@@ -1,0 +1,4254 @@
+{
+  "source": "Controlled calculation replay of glove audit; original numeric prices, no live requests. Availability is historical.",
+  "baseName": "Massive Mitts",
+  "itemLevel": 81,
+  "targets": [
+    {
+      "mod": "prefix-to-maximum-life",
+      "tier": 1,
+      "rollFloor": [
+        154
+      ]
+    },
+    {
+      "mod": "prefix-adds-to-physical-damage-to-attacks",
+      "tier": 1,
+      "rollFloor": [
+        18,
+        30
+      ]
+    },
+    {
+      "mod": "prefix-increased-armour",
+      "tier": 3,
+      "exactTier": true,
+      "rollFloor": [
+        75
+      ]
+    },
+    {
+      "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+      "tier": 1,
+      "rollFloor": [
+        42
+      ]
+    },
+    {
+      "mod": "suffix-to-chaos-resistance",
+      "tier": 1,
+      "rollFloor": [
+        21
+      ]
+    },
+    {
+      "mod": "suffix-to-level-of-all-melee-skills",
+      "tier": 1
+    }
+  ],
+  "completion": {
+    "quality": 20,
+    "augment": "Rune of Renown",
+    "defenceFloor": {
+      "armour": 428
+    },
+    "sanctify": {
+      "physicalMod": "prefix-adds-to-physical-damage-to-attacks",
+      "armourMod": "prefix-increased-armour",
+      "requiredFracture": "suffix-to-level-of-all-melee-skills",
+      "protectedTargets": [
+        {
+          "mod": "prefix-to-maximum-life",
+          "tier": 2
+        },
+        {
+          "mod": "prefix-increased-armour",
+          "tier": 2
+        },
+        {
+          "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+          "tier": 2
+        },
+        {
+          "mod": "suffix-to-chaos-resistance",
+          "tier": 3
+        },
+        {
+          "mod": "suffix-to-level-of-all-melee-skills",
+          "tier": 1
+        }
+      ],
+      "finalFloors": {
+        "prefix-to-maximum-life": [
+          120
+        ],
+        "prefix-adds-to-physical-damage-to-attacks": [
+          21,
+          36
+        ],
+        "prefix-increased-armour": [
+          91
+        ],
+        "suffix-of-armour-also-applies-to-elemental-damage": [
+          32
+        ],
+        "suffix-to-chaos-resistance": [
+          16
+        ],
+        "suffix-to-level-of-all-melee-skills": [
+          2
+        ]
+      }
+    },
+    "proof": [
+      {
+        "stat": "Maximum Life",
+        "required": "120",
+        "provided": "120+",
+        "method": "Optimize Life preparation; preserve frozen 120+ or inspect a final preview passing 120+"
+      },
+      {
+        "stat": "Physical Damage to Attacks",
+        "required": "21 to 36",
+        "provided": "21 to 36+",
+        "method": "T1 physical prefix, checked after Sanctification"
+      },
+      {
+        "stat": "Local Armour",
+        "required": "80% / item Armour 428",
+        "provided": "91%+ / Armour 428+",
+        "method": "Exact T3 preparation, verified frozen armour91+, or native T1 Armour with a successful Lock preview; 20% quality"
+      },
+      {
+        "stat": "Local Evasion contribution",
+        "required": "0 on this pure-armour source base",
+        "provided": "0",
+        "method": "Source has no Evasion and no augment adds Evasion. An invalid local Evasion multiplier adds zero; no effective Evasion stat is removed."
+      },
+      {
+        "stat": "Armour applies to Elemental Damage",
+        "required": "32%",
+        "provided": "32%+",
+        "method": "Optimize preparation; retain frozen 32+ or require the final preview to pass 32+"
+      },
+      {
+        "stat": "Chaos Resistance",
+        "required": "16%",
+        "provided": "16%+",
+        "method": "Optimize preparation; retain frozen 16+ or require the final preview to pass 16+"
+      },
+      {
+        "stat": "Level of all Melee Skills",
+        "required": "+2",
+        "provided": "+2",
+        "method": "Nearest-integer Sanctification keeps native +2 unchanged across 78\u00e2\u20ac\u201c122%; fracturing is optional and priced when beneficial"
+      },
+      {
+        "stat": "Glory generation",
+        "required": "50% from Rune of Renown",
+        "provided": "50%",
+        "method": "Keep Rune of Renown"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "fixture-item-015",
+      "kind": "scratch",
+      "label": "Fixture starting item fixture-item-015",
+      "price": 0.01508,
+      "baseName": "Massive Mitts",
+      "itemLevel": 81,
+      "state": {
+        "defences": {
+          "armour": 187
+        },
+        "rarity": "Normal",
+        "mods": []
+      }
+    },
+    {
+      "id": "fixture-item-001",
+      "label": "Fixture starting item fixture-item-001",
+      "baseName": "Massive Mitts",
+      "kind": "scratch",
+      "price": 0.003016,
+      "state": {
+        "augmentSockets": 1,
+        "augments": [],
+        "defences": {
+          "armour": 187
+        },
+        "rarity": "Magic",
+        "mods": [
+          {
+            "values": [
+              8.74
+            ],
+            "mod": "suffix-leech-of-physical-attack-damage-as-mana",
+            "tier": 1,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-007",
+      "label": "Fixture starting item fixture-item-007",
+      "baseName": "Massive Mitts",
+      "kind": "scratch",
+      "price": 0.003016,
+      "state": {
+        "defences": {
+          "armour": 187
+        },
+        "rarity": "Magic",
+        "mods": [
+          {
+            "values": [
+              39
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 7,
+            "fractured": false
+          },
+          {
+            "values": [
+              70
+            ],
+            "mod": "suffix-gain-life-per-enemy-killed",
+            "tier": 1,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-020",
+      "label": "Fixture starting item fixture-item-020",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.11008,
+      "state": {
+        "defences": {
+          "armour": 426
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              95
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              33,
+              34
+            ],
+            "mod": "prefix-increased-armour-2",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              15
+            ],
+            "mod": "suffix-increased-attack-speed",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              36
+            ],
+            "mod": "suffix-to-cold-resistance",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              5
+            ],
+            "mod": "suffix-gain-life-per-enemy-hit-with-attacks",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              1,
+              39
+            ],
+            "mod": "prefix-adds-to-lightning-damage-to-attacks",
+            "tier": 4,
+            "fractured": false,
+            "desecrated": true
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-022",
+      "label": "Fixture starting item fixture-item-022",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.16512,
+      "state": {
+        "defences": {
+          "armour": 363
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              94
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              34
+            ],
+            "mod": "suffix-increased-critical-hit-chance",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              26
+            ],
+            "mod": "suffix-to-strength",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              35
+            ],
+            "mod": "suffix-to-lightning-resistance",
+            "tier": 3,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-013",
+      "label": "Fixture starting item fixture-item-013",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.16512,
+      "state": {
+        "augmentSockets": 1,
+        "augments": [
+          "Greater Storm Rune"
+        ],
+        "defences": {
+          "armour": 327
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              17
+            ],
+            "mod": "suffix-to-chaos-resistance",
+            "tier": 3,
+            "fractured": true
+          },
+          {
+            "values": [
+              140
+            ],
+            "mod": "prefix-to-armour",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              347
+            ],
+            "mod": "prefix-to-accuracy-rating",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              8
+            ],
+            "mod": "suffix-to-dexterity",
+            "tier": 9,
+            "fractured": false
+          },
+          {
+            "values": [
+              17
+            ],
+            "mod": "suffix-to-lightning-resistance",
+            "tier": 6,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-024",
+      "label": "Fixture starting item fixture-item-024",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.16512,
+      "state": {
+        "augmentSockets": 1,
+        "augments": [],
+        "defences": {
+          "armour": 269
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              23
+            ],
+            "mod": "suffix-to-chaos-resistance",
+            "tier": 2,
+            "fractured": true
+          },
+          {
+            "values": [
+              44
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 5,
+            "fractured": false
+          },
+          {
+            "values": [
+              10,
+              15
+            ],
+            "mod": "prefix-adds-to-physical-damage-to-attacks",
+            "tier": 4,
+            "fractured": false
+          },
+          {
+            "values": [
+              18,
+              27
+            ],
+            "mod": "prefix-adds-to-cold-damage-to-attacks",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              28
+            ],
+            "mod": "suffix-to-dexterity",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              7
+            ],
+            "mod": "desecrated-suffix-increased-mana-cost-efficiency",
+            "tier": 1,
+            "fractured": false,
+            "desecrated": true
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-026",
+      "label": "Fixture starting item fixture-item-026",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.199056,
+      "state": {
+        "defences": {
+          "armour": 372
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              99
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              21,
+              33
+            ],
+            "mod": "prefix-adds-to-fire-damage-to-attacks",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              151
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              16
+            ],
+            "mod": "suffix-increased-rarity-of-items-found",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              24
+            ],
+            "mod": "suffix-to-cold-resistance",
+            "tier": 5,
+            "fractured": false
+          },
+          {
+            "values": [
+              6.38
+            ],
+            "mod": "suffix-leech-of-physical-attack-damage-as-mana",
+            "tier": 3,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-012",
+      "label": "Fixture starting item fixture-item-012",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.22016,
+      "state": {
+        "augmentSockets": 1,
+        "augments": [
+          "Greater Resolve Rune"
+        ],
+        "defences": {
+          "armour": 372
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              143
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              99
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              8,
+              12
+            ],
+            "mod": "prefix-adds-to-physical-damage-to-attacks",
+            "tier": 4,
+            "fractured": false
+          },
+          {
+            "values": [
+              32
+            ],
+            "mod": "suffix-increased-critical-hit-chance",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              23
+            ],
+            "mod": "suffix-to-lightning-resistance",
+            "tier": 5,
+            "fractured": false
+          },
+          {
+            "values": [
+              16
+            ],
+            "mod": "suffix-gain-mana-per-enemy-killed",
+            "tier": 4,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-025",
+      "label": "Fixture starting item fixture-item-025",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.2752,
+      "state": {
+        "augmentSockets": 1,
+        "augments": [
+          "Greater Iron Rune"
+        ],
+        "defences": {
+          "armour": 221
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              123
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 2,
+            "fractured": true
+          },
+          {
+            "values": [
+              9,
+              15
+            ],
+            "mod": "prefix-adds-to-cold-damage-to-attacks",
+            "tier": 5,
+            "fractured": false
+          },
+          {
+            "values": [
+              1,
+              65
+            ],
+            "mod": "prefix-adds-to-lightning-damage-to-attacks",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              27
+            ],
+            "mod": "suffix-increased-critical-hit-chance",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              27
+            ],
+            "mod": "suffix-gain-mana-per-enemy-killed",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              29
+            ],
+            "mod": "suffix-to-fire-resistance",
+            "tier": 4,
+            "fractured": false,
+            "desecrated": true
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-021",
+      "label": "Fixture starting item fixture-item-021",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.2752,
+      "state": {
+        "defences": {
+          "armour": 443
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              100
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              37,
+              33
+            ],
+            "mod": "prefix-increased-armour-2",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              10,
+              20
+            ],
+            "mod": "prefix-adds-to-physical-damage-to-attacks",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              43
+            ],
+            "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+            "tier": 1,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-011",
+      "label": "Fixture starting item fixture-item-011",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 50,
+      "state": {
+        "armourQuality": 20,
+        "augmentSockets": 1,
+        "augments": [
+          "Greater Robust Rune"
+        ],
+        "defences": {
+          "armour": 399
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              78
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              17,
+              27
+            ],
+            "mod": "prefix-adds-to-cold-damage-to-attacks",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              147
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              39
+            ],
+            "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              75
+            ],
+            "mod": "suffix-gain-life-per-enemy-killed",
+            "tier": 1,
+            "fractured": false,
+            "desecrated": true
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-018",
+      "label": "Fixture starting item fixture-item-018",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 75,
+      "state": {
+        "armourQuality": 22,
+        "augmentSockets": 1,
+        "augments": [
+          "Rune of Renown"
+        ],
+        "defences": {
+          "armour": 454
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              1,
+              47
+            ],
+            "mod": "prefix-adds-to-lightning-damage-to-attacks",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              127
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              38
+            ],
+            "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              99
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 1,
+            "fractured": false,
+            "desecrated": true
+          },
+          {
+            "values": [
+              60
+            ],
+            "mod": "crafted-02e3f1c1dcaa4d57",
+            "tier": 1,
+            "fractured": false,
+            "crafted": true
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-016",
+      "label": "Fixture starting item fixture-item-016",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 45,
+      "state": {
+        "armourQuality": 20,
+        "augmentSockets": 1,
+        "augments": [
+          "Greater Iron Rune"
+        ],
+        "defences": {
+          "armour": 478
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              8,
+              20
+            ],
+            "mod": "prefix-adds-to-physical-damage-to-attacks",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              156
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              33
+            ],
+            "mod": "suffix-to-strength",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              78
+            ],
+            "mod": "suffix-gain-life-per-enemy-killed",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              95
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 1,
+            "fractured": false,
+            "desecrated": true
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-017",
+      "label": "Fixture starting item fixture-item-017",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 50,
+      "state": {
+        "armourQuality": 20,
+        "augmentSockets": 1,
+        "augments": [
+          "Idol of Sirrius"
+        ],
+        "defences": {
+          "armour": 224
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              17,
+              30
+            ],
+            "mod": "prefix-adds-to-physical-damage-to-attacks",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              135
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              91
+            ],
+            "mod": "prefix-to-maximum-mana",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              33
+            ],
+            "mod": "suffix-to-strength",
+            "tier": 1,
+            "fractured": false,
+            "desecrated": true
+          },
+          {
+            "values": [
+              60
+            ],
+            "mod": "crafted-02e3f1c1dcaa4d57",
+            "tier": 1,
+            "fractured": false,
+            "crafted": true
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-009",
+      "label": "Fixture starting item fixture-item-009",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 75,
+      "state": {
+        "armourQuality": 20,
+        "augmentSockets": 1,
+        "augments": [
+          "Idol of Sirrius"
+        ],
+        "defences": {
+          "armour": 224
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              21,
+              34
+            ],
+            "mod": "prefix-adds-to-fire-damage-to-attacks",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              13,
+              19
+            ],
+            "mod": "prefix-adds-to-cold-damage-to-attacks",
+            "tier": 4,
+            "fractured": false
+          },
+          {
+            "values": [
+              33
+            ],
+            "mod": "suffix-to-strength",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              37
+            ],
+            "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              136
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 2,
+            "fractured": false,
+            "desecrated": true
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-004",
+      "label": "Fixture starting item fixture-item-004",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 80,
+      "state": {
+        "armourQuality": 20,
+        "augmentSockets": 1,
+        "augments": [],
+        "defences": {
+          "armour": 739
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              146
+            ],
+            "mod": "prefix-to-armour",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              85
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              121
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              43
+            ],
+            "mod": "suffix-to-fire-resistance",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              15
+            ],
+            "mod": "suffix-to-chaos-resistance",
+            "tier": 4,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-029",
+      "label": "Fixture starting item fixture-item-029",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.33024,
+      "state": {
+        "armourQuality": 20,
+        "augmentSockets": 1,
+        "augments": [
+          "Greater Iron Rune"
+        ],
+        "defences": {
+          "armour": 447
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              128
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 2,
+            "fractured": true
+          },
+          {
+            "values": [
+              81
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              11,
+              18
+            ],
+            "mod": "prefix-adds-to-cold-damage-to-attacks",
+            "tier": 4,
+            "fractured": false
+          },
+          {
+            "values": [
+              21
+            ],
+            "mod": "suffix-to-dexterity",
+            "tier": 5,
+            "fractured": false
+          },
+          {
+            "values": [
+              8.21
+            ],
+            "mod": "suffix-leech-of-physical-attack-damage-as-life",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              8.45
+            ],
+            "mod": "suffix-leech-of-physical-attack-damage-as-mana",
+            "tier": 1,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-014",
+      "label": "Fixture starting item fixture-item-014",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.5504,
+      "state": {
+        "defences": {
+          "armour": 187
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              32
+            ],
+            "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+            "tier": 2,
+            "fractured": true
+          },
+          {
+            "values": [
+              11,
+              17
+            ],
+            "mod": "prefix-adds-to-physical-damage-to-attacks",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              107
+            ],
+            "mod": "prefix-to-maximum-life",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              28
+            ],
+            "mod": "suffix-to-strength",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              37
+            ],
+            "mod": "suffix-to-lightning-resistance",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              12,
+              19
+            ],
+            "mod": "prefix-adds-to-fire-damage-to-attacks",
+            "tier": 5,
+            "fractured": false,
+            "desecrated": true
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-002",
+      "label": "Fixture starting item fixture-item-002",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 1,
+      "state": {
+        "defences": {
+          "armour": 370
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              34
+            ],
+            "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+            "tier": 2,
+            "fractured": true
+          },
+          {
+            "values": [
+              98
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              23,
+              34
+            ],
+            "mod": "prefix-adds-to-cold-damage-to-attacks",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              14
+            ],
+            "mod": "suffix-increased-attack-speed",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              39
+            ],
+            "mod": "suffix-to-fire-resistance",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              1,
+              39
+            ],
+            "mod": "prefix-adds-to-lightning-damage-to-attacks",
+            "tier": 4,
+            "fractured": false,
+            "desecrated": true
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-010",
+      "label": "Fixture starting item fixture-item-010",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 0.2752,
+      "state": {
+        "augmentSockets": 1,
+        "augments": [],
+        "defences": {
+          "armour": 187
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              17
+            ],
+            "mod": "suffix-to-chaos-resistance",
+            "tier": 3,
+            "fractured": true
+          },
+          {
+            "values": [
+              11,
+              15
+            ],
+            "mod": "prefix-adds-to-physical-damage-to-attacks",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              1,
+              29
+            ],
+            "mod": "prefix-adds-to-lightning-damage-to-attacks",
+            "tier": 5,
+            "fractured": false
+          },
+          {
+            "values": [
+              32
+            ],
+            "mod": "suffix-to-dexterity",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              31
+            ],
+            "mod": "suffix-to-lightning-resistance",
+            "tier": 3,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-027",
+      "label": "Fixture starting item fixture-item-027",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 42,
+      "state": {
+        "defences": {
+          "armour": 187
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              46
+            ],
+            "mod": "prefix-to-maximum-mana",
+            "tier": 6,
+            "fractured": false
+          },
+          {
+            "values": [
+              34
+            ],
+            "mod": "suffix-to-fire-resistance",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              8.31
+            ],
+            "mod": "suffix-leech-of-physical-attack-damage-as-life",
+            "tier": 2,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-023",
+      "label": "Fixture starting item fixture-item-023",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 50,
+      "state": {
+        "armourQuality": 20,
+        "augmentSockets": 1,
+        "augments": [],
+        "defences": {
+          "armour": 301
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": true
+          },
+          {
+            "values": [
+              34,
+              33
+            ],
+            "mod": "prefix-increased-armour-2",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              1,
+              29
+            ],
+            "mod": "prefix-adds-to-lightning-damage-to-attacks",
+            "tier": 5,
+            "fractured": false
+          },
+          {
+            "values": [
+              16
+            ],
+            "mod": "suffix-increased-rarity-of-items-found",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              34
+            ],
+            "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              10,
+              17
+            ],
+            "mod": "prefix-adds-to-physical-damage-to-attacks",
+            "tier": 3,
+            "fractured": false,
+            "desecrated": true
+          }
+        ]
+      },
+      "itemLevel": 82
+    },
+    {
+      "id": "fixture-item-019",
+      "label": "Fixture starting item fixture-item-019",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 5,
+      "state": {
+        "armourQuality": 20,
+        "augmentSockets": 1,
+        "augments": [],
+        "defences": {
+          "armour": 311
+        },
+        "rarity": "Rare",
+        "mods": [
+          {
+            "values": [
+              72
+            ],
+            "mod": "prefix-to-armour",
+            "tier": 5,
+            "fractured": false
+          },
+          {
+            "values": [
+              159
+            ],
+            "mod": "prefix-to-accuracy-rating",
+            "tier": 5,
+            "fractured": false
+          },
+          {
+            "values": [
+              14
+            ],
+            "mod": "prefix-to-maximum-mana",
+            "tier": 9,
+            "fractured": false
+          },
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": false
+          },
+          {
+            "values": [
+              34
+            ],
+            "mod": "suffix-to-cold-resistance",
+            "tier": 3,
+            "fractured": false
+          },
+          {
+            "values": [
+              26
+            ],
+            "mod": "suffix-to-lightning-resistance",
+            "tier": 4,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-003",
+      "label": "Fixture starting item fixture-item-003",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 7,
+      "state": {
+        "augmentSockets": 1,
+        "augments": [],
+        "defences": {
+          "armour": 273
+        },
+        "rarity": "Magic",
+        "mods": [
+          {
+            "values": [
+              46
+            ],
+            "mod": "prefix-increased-armour",
+            "tier": 5,
+            "fractured": false
+          },
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 81
+    },
+    {
+      "id": "fixture-item-028",
+      "label": "Fixture starting item fixture-item-028",
+      "baseName": "Massive Mitts",
+      "kind": "partial",
+      "price": 9,
+      "state": {
+        "defences": {
+          "armour": 187
+        },
+        "rarity": "Magic",
+        "mods": [
+          {
+            "values": [
+              369
+            ],
+            "mod": "prefix-to-accuracy-rating",
+            "tier": 2,
+            "fractured": false
+          },
+          {
+            "values": [
+              2
+            ],
+            "mod": "suffix-to-level-of-all-melee-skills",
+            "tier": 1,
+            "fractured": false
+          }
+        ]
+      },
+      "itemLevel": 81
+    }
+  ],
+  "priceValues": {
+    "Orb of Transmutation": 0.0007401,
+    "Orb of Augmentation": 0.0006156,
+    "Regal Orb": 0.002664,
+    "Orb of Alchemy": 0.003347,
+    "Exalted Orb": 0.003016,
+    "Chaos Orb": 0.05504,
+    "Orb of Annulment": 0.4287,
+    "Greater Orb of Transmutation": 0.0009831,
+    "Greater Orb of Augmentation": 0.001169,
+    "Greater Regal Orb": 0.006398,
+    "Greater Exalted Orb": 0.01194,
+    "Greater Chaos Orb": 0.1674,
+    "Perfect Orb of Transmutation": 0.04141,
+    "Perfect Orb of Augmentation": 0.2093,
+    "Perfect Regal Orb": 0.05516,
+    "Perfect Exalted Orb": 3.01,
+    "Perfect Chaos Orb": 4.02,
+    "Fracturing Orb": 3.6,
+    "Armourer's Scrap": 0.006268,
+    "Artificer's Orb": 0.00278,
+    "Rune of Renown": 0.1994,
+    "Omen of Whittling": 6.6,
+    "Omen of Sinistral Erasure": 8.58,
+    "Omen of Dextral Erasure": 7.55,
+    "Omen of Sinistral Exaltation": 0.0539,
+    "Omen of Dextral Exaltation": 0.02935,
+    "Omen of Greater Exaltation": 0.01206,
+    "Omen of Sinistral Annulment": 8.37,
+    "Omen of Dextral Annulment": 8.22,
+    "Omen of Sinistral Crystallisation": 0.1501,
+    "Omen of Dextral Crystallisation": 0.3058,
+    "Omen of Sinistral Necromancy": 0.2986,
+    "Omen of Dextral Necromancy": 0.3061,
+    "Omen of Abyssal Echoes": 2.8,
+    "Omen of Light": 22.68,
+    "Omen of the Liege": 0.003464,
+    "Omen of the Sovereign": 0.004309,
+    "Omen of the Blackblooded": 0.03362,
+    "Omen of Putrefaction": 0.02529,
+    "Essence of the Abyss": 0.0378,
+    "Blazing Flux": 0.0652,
+    "Chilling Flux": 0.06533,
+    "Crackling Flux": 0.06172,
+    "Void Flux": 0.09875,
+    "Bloodvial of Komaki": 0.9505,
+    "Bloodvial of Eldra": 0.99,
+    "Bloodvial of Rithva": 0.04387,
+    "Bloodvial of Sevira": 0.2256,
+    "Flesh Catalyst": 0.1396,
+    "Neural Catalyst": 0.03833,
+    "Carapace Catalyst": 0.01432,
+    "Uul-Netol's Catalyst": 0.02405,
+    "Xoph's Catalyst": 0.09588,
+    "Tul's Catalyst": 0.06259,
+    "Esh's Catalyst": 0.06813,
+    "Chayula's Catalyst": 0.03591,
+    "Reaver Catalyst": 0.3634,
+    "Sibilant Catalyst": 0.2006,
+    "Skittering Catalyst": 0.03955,
+    "Adaptive Catalyst": 0.03769,
+    "Necrotic Catalyst": 0.04187,
+    "Omen of Catalysing Exaltation": 0.1058,
+    "Hinekora's Lock": 727.3,
+    "Divine Orb": 1,
+    "Vaal Orb": 0.01065,
+    "Omen of Sanctification": 0.6965,
+    "Preserved Rib": 0.01183,
+    "Ancient Rib": 2.48,
+    "Scarlet Hide": 0.004994,
+    "Incurable Hide": 0.2935,
+    "Undying Hide": 6.84,
+    "Sanguar Thread": 0.006248,
+    "Adaptive Alloy": 0.02635,
+    "Cyclonic Alloy": 0.02376,
+    "Essence of Enhancement": 0.03214,
+    "Essence of Grounding": 0.006695,
+    "Essence of Horror": 1.2,
+    "Essence of Hysteria": 0.5503,
+    "Essence of Insulation": 0.01054,
+    "Essence of Opulence": 0.1501,
+    "Essence of Ruin": 0.01185,
+    "Essence of Thawing": 0.01034,
+    "Essence of the Body": 0.02515,
+    "Essence of the Infinite": 0.03476,
+    "Essence of the Mind": 0.002088,
+    "Expansive Alloy": 0.02063,
+    "Greater Essence of Battle": 0.0003305,
+    "Greater Essence of Enhancement": 0.002762,
+    "Greater Essence of Grounding": 0.003099,
+    "Greater Essence of Insulation": 0.003313,
+    "Greater Essence of Opulence": 0.07137,
+    "Greater Essence of Ruin": 0.01661,
+    "Greater Essence of Thawing": 0.002624,
+    "Greater Essence of the Body": 0.0007137,
+    "Greater Essence of the Infinite": 0.002202,
+    "Greater Essence of the Mind": 0.0002683,
+    "Lesser Essence of Enhancement": 0.003016,
+    "Lesser Essence of Grounding": 0.005446,
+    "Lesser Essence of Insulation": 0.001424,
+    "Lesser Essence of Opulence": 0.02799,
+    "Lesser Essence of Ruin": 0.008043,
+    "Lesser Essence of Thawing": 0.002885,
+    "Lesser Essence of the Body": 0.007869,
+    "Lesser Essence of the Infinite": 0.03402,
+    "Lesser Essence of the Mind": 0.002107,
+    "Mystic Alloy": 0.0376,
+    "Perfect Essence of Grounding": 0.01896,
+    "Perfect Essence of Opulence": 0.02335,
+    "Prismatic Alloy": 0.06315,
+    "Sovereign Alloy": 0.2399,
+    "Swift Alloy": 0.01738
+  },
+  "expected": [
+    {
+      "candidateId": "fixture-item-021",
+      "kind": "partial",
+      "startingPrice": 0.2752,
+      "fractures": [
+        {
+          "values": [
+            100
+          ],
+          "mod": "prefix-increased-armour",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 6348.885123609916,
+      "p": 0.0003336098374094597,
+      "states": 433,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Greater Exalted Orb",
+          "currencies": [
+            "Greater Exalted Orb"
+          ],
+          "probability": 0.006234413965087282
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.027372262773722626
+        },
+        {
+          "label": "Clear an unwanted prefix",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted prefix",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.15584415584415584
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.0060606060606060615
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap",
+            "Artificer's Orb"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.23176954732510285
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-020",
+      "kind": "partial",
+      "startingPrice": 0.11008,
+      "fractures": [
+        {
+          "values": [
+            95
+          ],
+          "mod": "prefix-increased-armour",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 9043.04474901201,
+      "p": 0.0004164551846853092,
+      "states": 8034,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Greater Exalted Orb",
+          "currencies": [
+            "Greater Exalted Orb"
+          ],
+          "probability": 0.006234413965087282
+        },
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Omen of Whittling",
+            "Greater Chaos Orb"
+          ],
+          "probability": 0.09791921664626682
+        },
+        {
+          "label": "Clear an unwanted prefix",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted prefix",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.15584415584415584
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Void Flux",
+          "currencies": [
+            "Void Flux"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.0060606060606060615
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap",
+            "Artificer's Orb"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.23176954732510285
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-003",
+      "kind": "partial",
+      "startingPrice": 7,
+      "fractures": [],
+      "expectedCost": 11152.294283956839,
+      "p": 0.003566845718974447,
+      "states": 10657,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Greater Essence of Ruin",
+          "currencies": [
+            "Greater Essence of Ruin"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Greater Exalted Orb",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Greater Exalted Orb"
+          ],
+          "probability": 0.07168458781362008
+        },
+        {
+          "label": "Clear an unwanted prefix",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.23913043478260868
+        },
+        {
+          "label": "Fracturing Orb",
+          "currencies": [
+            "Fracturing Orb"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.15584415584415584
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.0037878787878787884
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.17698765432098765
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-022",
+      "kind": "partial",
+      "startingPrice": 0.16512,
+      "fractures": [
+        {
+          "values": [
+            94
+          ],
+          "mod": "prefix-increased-armour",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 15774.89565617039,
+      "p": 0.00025950131568123726,
+      "states": 4601,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Chaos Orb"
+          ],
+          "probability": 0.06126062322946177
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Greater Exalted Orb",
+            "Omen of Whittling",
+            "Greater Chaos Orb"
+          ],
+          "probability": 0.08724100327153762
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Perfect Exalted Orb",
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.024671052631578948
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.15584415584415584
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.0060606060606060615
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap",
+            "Artificer's Orb"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.23176954732510285
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-026",
+      "kind": "partial",
+      "startingPrice": 0.199056,
+      "fractures": [
+        {
+          "values": [
+            99
+          ],
+          "mod": "prefix-increased-armour",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 16773.683185102513,
+      "p": 0.0010800319425372607,
+      "states": 754,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Void Flux",
+          "currencies": [
+            "Void Flux"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Omen of Whittling",
+            "Greater Chaos Orb"
+          ],
+          "probability": 0.07907542579075426
+        },
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Omen of Whittling",
+            "Greater Chaos Orb"
+          ],
+          "probability": 0.07168458781362008
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.5
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.0037878787878787884
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap",
+            "Artificer's Orb"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.17698765432098765
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-010",
+      "kind": "partial",
+      "startingPrice": 0.2752,
+      "fractures": [
+        {
+          "values": [
+            17
+          ],
+          "mod": "suffix-to-chaos-resistance",
+          "tier": 3,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 18653.26327299279,
+      "p": 0.000624531508368388,
+      "states": 3181,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Chaos Orb"
+          ],
+          "probability": 0.06715379262352122
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Perfect Exalted Orb",
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.03616636528028933
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.23913043478260868
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.15584415584415584
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.005050505050505052
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.13274074074074071
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-013",
+      "kind": "partial",
+      "startingPrice": 0.16512,
+      "fractures": [
+        {
+          "values": [
+            17
+          ],
+          "mod": "suffix-to-chaos-resistance",
+          "tier": 3,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 18929.045720357684,
+      "p": 0.0007519360907170927,
+      "states": 2923,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Chaos Orb"
+          ],
+          "probability": 0.06578050443081118
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Greater Exalted Orb",
+            "Omen of Whittling",
+            "Greater Chaos Orb"
+          ],
+          "probability": 0.06688963210702342
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.23913043478260868
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.15584415584415584
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.005050505050505052
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.13274074074074071
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-024",
+      "kind": "partial",
+      "startingPrice": 0.16512,
+      "fractures": [
+        {
+          "values": [
+            23
+          ],
+          "mod": "suffix-to-chaos-resistance",
+          "tier": 2,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 19086.889966525654,
+      "p": 0.0008325958179717183,
+      "states": 3713,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Chaos Orb"
+          ],
+          "probability": 0.06715379262352122
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Greater Exalted Orb",
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.07168458781362008
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.23913043478260868
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.15584415584415584
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.005050505050505052
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.13274074074074071
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-027",
+      "kind": "partial",
+      "startingPrice": 42,
+      "fractures": [
+        {
+          "values": [
+            2
+          ],
+          "mod": "suffix-to-level-of-all-melee-skills",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 21387.505802120835,
+      "p": 0.010021444093218406,
+      "states": 4153,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Greater Exalted Orb",
+            "Orb of Annulment"
+          ],
+          "probability": 0.08724100327153762
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Perfect Exalted Orb",
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.024671052631578948
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.23913043478260868
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.15584415584415584
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.005050505050505052
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap",
+            "Artificer's Orb"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.13274074074074071
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-025",
+      "kind": "partial",
+      "startingPrice": 0.2752,
+      "fractures": [
+        {
+          "values": [
+            123
+          ],
+          "mod": "prefix-to-maximum-life",
+          "tier": 2,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 25759.845154301547,
+      "p": 0.0008990792914521028,
+      "states": 4897,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted modifier",
+          "currencies": [
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Chaos Orb"
+          ],
+          "probability": 0.04777298850574713
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Greater Exalted Orb",
+            "Omen of Whittling",
+            "Greater Chaos Orb"
+          ],
+          "probability": 0.07206208425720621
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Omen of Sinistral Exaltation",
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.14634146341463414
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Greater Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.06688963210702342
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.00505050505050505
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.15644444444444444
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-023",
+      "kind": "partial",
+      "startingPrice": 50,
+      "fractures": [
+        {
+          "values": [
+            2
+          ],
+          "mod": "suffix-to-level-of-all-melee-skills",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 28003.72826311012,
+      "p": 0.009716272526875984,
+      "states": 1139,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.024671052631578948
+        },
+        {
+          "label": "Clear an unwanted prefix",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted prefix",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted prefix",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.23913043478260868
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.15584415584415584
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.003535353535353536
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.10043347050754454
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-017",
+      "kind": "partial",
+      "startingPrice": 50,
+      "fractures": [
+        {
+          "values": [
+            2
+          ],
+          "mod": "suffix-to-level-of-all-melee-skills",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 28051.14979139194,
+      "p": 0.023371754496779248,
+      "states": 192,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.06161971830985916
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.027372262773722626
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.3333333333333333
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.47156461777158
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.003682659932659933
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.09906392318244168
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-002",
+      "kind": "partial",
+      "startingPrice": 1,
+      "fractures": [
+        {
+          "values": [
+            34
+          ],
+          "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+          "tier": 2,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 35211.01576856225,
+      "p": 0.004508466097626594,
+      "states": 821,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.17142857142857143
+        },
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.03616636528028933
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.027372262773722626
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.3333333333333333
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.005050505050505052
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap",
+            "Artificer's Orb"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.14748971193415636
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-016",
+      "kind": "partial",
+      "startingPrice": 45,
+      "fractures": [
+        {
+          "values": [
+            2
+          ],
+          "mod": "suffix-to-level-of-all-melee-skills",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 39388.868426640496,
+      "p": 0.059604864933369396,
+      "states": 135,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.06161971830985916
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.027372262773722626
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.3333333333333333
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.029850746268656716
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.005050505050505052
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.13274074074074071
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-018",
+      "kind": "partial",
+      "startingPrice": 75,
+      "fractures": [
+        {
+          "values": [
+            2
+          ],
+          "mod": "suffix-to-level-of-all-melee-skills",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 40811.12841179977,
+      "p": 0.020876826722338204,
+      "states": 18,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Replace an unwanted modifier safely",
+          "currencies": [
+            "Omen of Whittling",
+            "Greater Chaos Orb"
+          ],
+          "probability": 0.025094102885821833
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.3333333333333333
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.029850746268656716
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.003682659932659933
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.09906392318244168
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-012",
+      "kind": "partial",
+      "startingPrice": 0.22016,
+      "fractures": [
+        {
+          "values": [
+            143
+          ],
+          "mod": "prefix-to-maximum-life",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 43259.767257896194,
+      "p": 0.01797964051283507,
+      "states": 911,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.06319115323854661
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Whittling",
+            "Perfect Chaos Orb"
+          ],
+          "probability": 0.055732484076433116
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.024671052631578948
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.5
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.00505050505050505
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.15644444444444444
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-014",
+      "kind": "partial",
+      "startingPrice": 0.5504,
+      "fractures": [
+        {
+          "values": [
+            32
+          ],
+          "mod": "suffix-of-armour-also-applies-to-elemental-damage",
+          "tier": 2,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 67000.18666179148,
+      "p": 0.12836237982804138,
+      "states": 412,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Clear an unwanted suffix",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Dextral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.03262642740619902
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.6666666666666666
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Omen of Sinistral Exaltation",
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.16
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.024671052631578948
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.3333333333333333
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.00303030303030303
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap",
+            "Artificer's Orb"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.05925925925925927
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-011",
+      "kind": "partial",
+      "startingPrice": 50,
+      "fractures": [
+        {
+          "values": [
+            2
+          ],
+          "mod": "suffix-to-level-of-all-melee-skills",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 84082.94152033038,
+      "p": 1,
+      "states": 15,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.4
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.5
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.024671052631578948
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.0030303030303030307
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.02497180307879896
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-009",
+      "kind": "partial",
+      "startingPrice": 75,
+      "fractures": [
+        {
+          "values": [
+            2
+          ],
+          "mod": "suffix-to-level-of-all-melee-skills",
+          "tier": 1,
+          "fractured": true
+        }
+      ],
+      "expectedCost": 84610.48397691874,
+      "p": 0.5,
+      "states": 82,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.6666666666666666
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.16
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.4
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.029850746268656716
+        },
+        {
+          "label": "Preview removal of the blocking modifier",
+          "currencies": [
+            "Omen of Dextral Annulment",
+            "Orb of Annulment",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.5
+        },
+        {
+          "label": "Preview the modifier before committing",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.024671052631578948
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.0035353535353535347
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.067599451303155
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    },
+    {
+      "candidateId": "fixture-item-015",
+      "kind": "scratch",
+      "startingPrice": 0.01508,
+      "fractures": [],
+      "expectedCost": 8812.155408142267,
+      "p": 1.7848847594770638e-05,
+      "states": 8819,
+      "warnings": [
+        "Required modifiers are protected. Among preserving policies, compare the full expected cost first; remaining RNG is shown at each step.",
+        "Completion odds are per starting item before a forced restart, including safe repeated previews/rerolls; they are not odds for one currency use. Finite spending is not guaranteed.",
+        "Desecration odds use the explicit Craft of Exile normal-pool model. Actual reveal weights are unknown; this modeled expected total is not a measured game cost. Disable probability estimates to exclude this route.",
+        "Expected cost includes replacement bases after misses. Order and currency choices are optimized within the supported target-acquisition policies.",
+        "Full-goal odds include accepted useful modifiers obtained in a different order. The table shows one recommended continuation; re-copy a different useful outcome to update it.",
+        "The original source effects are preserved by an explicit legal alternative. Quality, augment socket and rune costs are included. Unknown starting quality/socket metadata is budgeted conservatively. Quality consumption uses the CoE item-level estimate.",
+        "Compared nondominated numerical preparation tiers and checkpoints inside the weighted policy search. The full expected total includes every accepted preview, safe reset or unpreviewed Sanctification miss, replacement seed, affix craft, Divine preparation, quality, socket, rune and final currency. Uniform preparation and Sanctification odds are conservative model estimates; this is the cheapest verified modeled policy, not an exhaustive market guarantee."
+      ],
+      "steps": [
+        {
+          "label": "Greater Orb of Transmutation",
+          "currencies": [
+            "Greater Orb of Transmutation"
+          ],
+          "probability": 0.003993610223642172
+        },
+        {
+          "label": "Perfect Orb of Augmentation",
+          "currencies": [
+            "Perfect Orb of Augmentation"
+          ],
+          "probability": 0.16129032258064516
+        },
+        {
+          "label": "Greater Essence of Ruin",
+          "currencies": [
+            "Greater Essence of Ruin"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with protected Chaos repairs",
+          "currencies": [
+            "Omen of Dextral Exaltation",
+            "Perfect Exalted Orb",
+            "Omen of Whittling",
+            "Greater Chaos Orb"
+          ],
+          "probability": 0.03616636528028933
+        },
+        {
+          "label": "Fracturing Orb",
+          "currencies": [
+            "Fracturing Orb"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Add a target with safe annul retries",
+          "currencies": [
+            "Perfect Exalted Orb",
+            "Omen of Sinistral Annulment",
+            "Orb of Annulment"
+          ],
+          "probability": 0.15584415584415584
+        },
+        {
+          "label": "Desecrate the final prefix with safe Light retries",
+          "currencies": [
+            "Ancient Rib",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+          ],
+          "probability": 0.10847289995117282
+        },
+        {
+          "label": "Roll the preparation values",
+          "currencies": [
+            "Divine Orb"
+          ],
+          "probability": 0.0037878787878787884
+        },
+        {
+          "label": "Prepare quality and augment socket",
+          "currencies": [
+            "Armourer's Scrap",
+            "Artificer's Orb"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Socket Rune of Renown",
+          "currencies": [
+            "Rune of Renown"
+          ],
+          "probability": 1
+        },
+        {
+          "label": "Preview Sanctification before committing",
+          "currencies": [
+            "Hinekora's Lock",
+            "Divine Orb"
+          ],
+          "probability": 0.17698765432098765
+        },
+        {
+          "label": "Sanctify after checking the protected floors",
+          "currencies": [
+            "Omen of Sanctification",
+            "Divine Orb"
+          ],
+          "probability": 1
+        }
+      ]
+    }
+  ],
+  "winnerId": "fixture-item-021"
+}

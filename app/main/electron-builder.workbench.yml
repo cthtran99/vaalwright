@@ -1,0 +1,12 @@
+extends: './electron-builder.yml'
+productName: 'Vaalwright'
+appId: 'local.vaalwright.desktop'
+publish: null
+electronDist: 'node_modules/electron/dist'
+directories:
+  output: '../../dist'
+extraFiles:
+  - from: '../LICENSE'
+    to: 'LICENSE-third-party.txt'
+  - from: "../../THIRD_PARTY_NOTICES.md"
+    to: "THIRD_PARTY_NOTICES.md"

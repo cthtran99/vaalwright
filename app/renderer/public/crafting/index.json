@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "source_note": "Item class modifier data from poe2db (poe2db.tw; its wiki content is CC BY-NC-SA 3.0); modifier lines, affix names, base names and essence names are game text by Grinding Gear Games. Game-text rights remain with Grinding Gear Games; data attribution and terms are in LICENSE-DATA.md. Values are replaced by # and kept beside each line; hidden stats are left out.",
+  "classes": [
+    {
+      "class": "Gloves",
+      "file": "gloves.json",
+      "variants": [
+        "str",
+        "dex",
+        "int",
+        "str_dex",
+        "str_int",
+        "dex_int"
+      ]
+    },
+    {
+      "class": "Boots",
+      "file": "boots.json",
+      "variants": [
+        "str",
+        "dex",
+        "int",
+        "str_dex",
+        "str_int",
+        "dex_int"
+      ]
+    },
+    {
+      "class": "Helmets",
+      "file": "helmets.json",
+      "variants": [
+        "str",
+        "dex",
+        "int",
+        "str_dex",
+        "str_int",
+        "dex_int"
+      ]
+    },
+    {
+      "class": "Body Armours",
+      "file": "body-armours.json",
+      "variants": [
+        "str",
+        "dex",
+        "int",
+        "str_dex",
+        "str_int",
+        "dex_int",
+        "str_dex_int"
+      ]
+    },
+    {
+      "class": "Tower Shields",
+      "file": "tower-shields.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Crest Shields",
+      "file": "crest-shields.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Targes",
+      "file": "targes.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Quivers",
+      "file": "quivers.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Bucklers",
+      "file": "bucklers.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Foci",
+      "file": "foci.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Wands",
+      "file": "wands.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "One Hand Maces",
+      "file": "one-hand-maces.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "One Hand Swords",
+      "file": "one-hand-swords.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Daggers",
+      "file": "daggers.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Sceptres",
+      "file": "sceptres.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Spears",
+      "file": "spears.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Bows",
+      "file": "bows.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Staves",
+      "file": "staves.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Two Hand Maces",
+      "file": "two-hand-maces.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Two Hand Swords",
+      "file": "two-hand-swords.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Quarterstaves",
+      "file": "quarterstaves.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Crossbows",
+      "file": "crossbows.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Talismans",
+      "file": "talismans.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Traps",
+      "file": "traps.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Belts",
+      "file": "belts.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Amulets",
+      "file": "amulets.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Rings",
+      "file": "rings.json",
+      "variants": [
+        "all"
+      ]
+    },
+    {
+      "class": "Jewels",
+      "file": "jewels.json",
+      "variants": [
+        "ruby",
+        "emerald",
+        "sapphire",
+        "diamond",
+        "time-lost-ruby",
+        "time-lost-emerald",
+        "time-lost-sapphire",
+        "time-lost-diamond"
+      ]
+    }
+  ],
+  "patch": "1.0.1",
+  "weightPatch": "1.0.1.1",
+  "preparedFrom": "S-Borkowski/ExilePact2",
+  "referenceCommit": "ff84374d1d7b77e3588f58529e6c77a213d23ad3"
+}
