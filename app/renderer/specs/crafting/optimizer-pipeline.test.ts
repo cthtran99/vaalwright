@@ -33,3 +33,28 @@ it('can schedule a provisionally dropped item again if it belongs to the final s
  const {run,workers,events}=setup(),a=candidate('a'),b=candidate('b'),c=candidate('c');run.prepare(input(a,b,c));run.prepare(input(a,b));run.finish(input(a,b,c),m=>events.push(m));
  for(const w of workers)w.finish();await flush();const active=workers.find(w=>w.sent.at(-1).input.candidates[0].id==='c')!;active.finish();await flush();expect(events.at(-1).result.routes.map((r:any)=>r.candidate.id)).toEqual(['a','b','c']);
 });
+it('releases CPU from obsolete active items during pricing and recomputes a returning final item',async()=>{
+ const {run,workers,events}=setup(),a=candidate('a'),b=candidate('b'),c=candidate('c');run.prepare(input(a,b));
+ const obsolete=workers.find(w=>w.sent.at(-1).input.candidates[0].id==='b')!;
+ run.prepare(input(a,c));expect(obsolete.terminated).toBe(true);expect(workers.some(w=>!w.terminated&&w.sent.at(-1).input.candidates[0].id==='c')).toBe(true);
+ run.finish(input(a,b,c),m=>events.push(m));
+ for(const w of workers)if(!w.terminated)w.finish();await flush();
+ const returning=workers.find(w=>!w.terminated&&w.sent.at(-1).input.candidates[0].id==='b')!;returning.finish();await flush();
+ expect(events.at(-1).result.routes.map((r:any)=>r.candidate.id)).toEqual(['a','b','c']);
+});
+it('uses one occupied-fractured lane without running a third large job or omitting a queued item',async()=>{
+ const workers:FakeWorker[]=[],events:any[]=[],run=createOptimizerPipeline({hardware:8,factory:()=>{const w=new FakeWorker();workers.push(w);return w;}});
+ const a=candidate('large-a'),b=candidate('large-b'),c=candidate('large-c'),small={...candidate('fractured'),state:{rarity:'Rare',mods:[{mod:'held',tier:1,fractured:true},...['a','b','c'].map(mod=>({mod,tier:1}))]}};
+ const args={...input(a,b,c,small),targets:Array.from({length:6},(_,i)=>({mod:'target'+i,tier:1}))};run.prepare(args);expect(workers).toHaveLength(3);expect(workers[2].sent[0].input.candidates[0].id).toBe('fractured');
+ run.finish(args,m=>events.push(m));workers[2].finish();expect(workers[2].sent).toHaveLength(1);
+ workers[0].finish();workers[1].finish();await flush();expect(events.some(m=>m.type==='result')).toBe(false);workers[0].finish();await flush();
+ expect(events.at(-1).result.routes.map((r:any)=>r.candidate.id)).toEqual(['large-a','large-b','large-c','fractured']);expect(workers.every(w=>w.terminated)).toBe(true);
+});
+it('defers generic partial speculation but includes it in the complete final comparison',async()=>{
+ const {run,workers,events}=setup(),generic={...candidate('generic'),kind:'partial'},base=candidate('base'),seed={...candidate('seed'),kind:'partial',state:{rarity:'Magic',mods:[{mod:'held',tier:1}]}};
+ const args={...input(generic,base,seed),completion:{sanctify:{requiredFracture:'held'}}} as unknown as PlanInput;
+ run.prepare(args);expect(workers.flatMap(w=>w.sent).map(p=>p.input.candidates[0].id)).toEqual(['base','seed']);
+ run.finish(args,m=>events.push(m));workers[0].finish();workers[1].finish();await flush();expect(events.some(m=>m.type==='result')).toBe(false);
+ expect(workers[0].sent.at(-1).input.candidates[0].id).toBe('generic');workers[0].finish();await flush();
+ expect(events.at(-1).result.routes.map((r:any)=>r.candidate.id)).toEqual(['generic','base','seed']);expect(workers.every(w=>w.terminated)).toBe(true);
+});

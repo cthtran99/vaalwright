@@ -2,7 +2,7 @@ import {createRollContext} from './roll-context';
 import {sequenceGroup} from './sequence-cache';
 import {nativePrefixDesecrations} from './native-desecration';
 import {doubleExaltations} from './double-exalt';
-import {completionOutcomes} from './completion';
+import {completionOutcomes,type CompletionOutcome} from './completion';
 import {numericalFinish} from './roll-finishing';
 import {affixCaps,allMods,normalMods,outcomeOf} from './model';
 import type {Candidate,ItemState,Mod,PlanInput,PlanStep,Recipe,RouteResult,Target,Tier} from './model';
@@ -30,6 +30,8 @@ function previewWithNote(preview:Action,action:Action):Action{
  return Object.defineProperty(preview,'note',{enumerable:true,get(){return note??='Disable Divine-affecting omens. Start each preview with an ordinary Divine reset, then apply Hinekora’s Lock. Activate the exact crafting omen setup and inspect '+action.names.join(' + ')+'. Commit only a required outcome with every earlier required stat intact. '+(action.kind==='fracture'?'Accepted fracture: '+action.chanceLabel?.replace('Random fracture: ','')+'. ':'')+'Existing unfrozen tier ranges either always meet their final floor or cannot yet meet it; resets cannot lose an achieved final stat. Estimated repeated independent previews use the normal modifier weights. Quantities include all Locks and resets; the crafting currency and its omen are spent only once on an accepted preview. RNG remains in preview count and cost; finite spending is not guaranteed.';}});
 }
 interface Node {p:number;cost:number;risky:number;materials:Record<string,number>;action?:Action;children?:{edge:Edge;node:Node}[];catalystEstimate?:boolean;completion?:PlanStep[]}
+// Display traces are materialized only for the selected terminal policy.
+function completionNode(f:CompletionOutcome):Node{return{p:f.p,cost:f.cost,risky:f.risky,materials:f.materials,get completion(){return f.steps;}};}
 const grades=[
   {transmute:'Orb of Transmutation',augment:'Orb of Augmentation',regal:'Regal Orb',exalt:'Exalted Orb',magicFloor:0,rareFloor:0},
   {transmute:'Greater Orb of Transmutation',augment:'Greater Orb of Augmentation',regal:'Greater Regal Orb',exalt:'Greater Exalted Orb',magicFloor:44,rareFloor:35},
@@ -87,7 +89,7 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     if(held.every(row=>after.mods.includes(row)))return true;
     return(stateMask(before)&~stateMask(after))===0;
   };
-  const price=(names:string[],quantities:Record<string,number>={})=>{let cost=0;for(const name of names){const p=input.prices[name];if(!p||!(p.value>0)||!Number.isFinite(p.value)||!Number.isFinite(p.observedAt)||p.observedAt>Date.now()||Date.now()-p.observedAt>35*60000)return null;cost+=p.value*(quantities[name]??1);}return cost;};
+  const price=(names:string[],quantities:Record<string,number>={})=>{let cost=0;const now=Date.now();for(const name of names){const p=input.prices[name];if(!p||!(p.value>0)||!Number.isFinite(p.value)||!Number.isFinite(p.observedAt)||p.observedAt>now||now-p.observedAt>35*60000)return null;cost+=p.value*(quantities[name]??1);}return cost;};
   type PoolRow={mod:Mod;tier:Tier;goalMask:number;strictProtected:boolean;fillerKey:string;familyLo:number;familyHi:number};
   const pools=new Map<number,PoolRow[]>(),poolRows=new Map<string,PoolRow>();
   for(const floor of [0,35,44,50,70])pools.set(floor,normalMods(data,variant).flatMap(mod=>eligibleTiers(mod,variant,candidate.itemLevel,floor).map(tier=>{
@@ -135,6 +137,10 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     stateKeys.set(s,known);return known;
   };
   const currencies=[...data.essences,...(data.liquid??[])].filter(e=>e.variants.includes(variant));
+  // Ambiguous multi-outcome essence definitions are excluded by the same rule
+  // as before; determine uniqueness once for this immutable input, not once
+  // per reachable item state.
+  const uniqueCurrencies=currencies.filter(c=>currencies.filter(e=>e.name===c.name).length===1);
   if(input.completion?.sanctify&&candidate.state.mods.some(r=>r.fractured)){
     // A second fracture is unavailable. Do not enumerate every order around a
     // held source-required family that cannot reach its preparation goal and
@@ -269,8 +275,7 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
         }
       }
     }
-    for(const essence of currencies){
-      if(currencies.filter(e=>e.name===essence.name).length!==1)continue;
+    for(const essence of uniqueCurrencies){
       if(s.breachSetup&&essence!==breach?.essence)continue;
       const outcome=outcomeOf(essence,variant),target=outcome?remaining.find(t=>accepts(outcome,t)):undefined,qualitySetup=wantsBreach&&essence===breach?.essence;
       if(!outcome||!target&&!qualitySetup)continue;
@@ -363,7 +368,7 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     let stop=false;
     if(complete(s)&&input.completion){
       let options=completionCache.get(id);if(!options){options=completionOutcomes(input,bindFrame(s),candidate);completionCache.set(id,options);}
-      vertex.options=options.map(f=>({p:f.p,cost:f.cost,risky:f.risky,materials:f.materials,completion:f.steps}));
+      vertex.options=options.map(completionNode);
       stop=!input.completion.sanctify||s.mods.some(r=>r.fractured);
     }else if(complete(s)){
       const f=numericalFinish(input,s);if(f.cost!=null)vertex.options=[{p:1,cost:f.cost,risky:f.p<1?1:0,materials:f.quantity?{'Divine Orb':f.quantity}:{}}];stop=true;

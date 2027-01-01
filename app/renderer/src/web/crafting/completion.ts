@@ -58,11 +58,16 @@ export function completionOutcomes(input:PlanInput,state:ItemState,candidate:Can
   const spec=input.completion;if(!spec)return[];
   const fixed=fixedMaterials(input,candidate);if(fixed.cost==null)return[];
   const rowCost=(rows:{name:string;quantity:number}[])=>rows.reduce((n,r)=>n+fresh(input,r.name)!*r.quantity,0);
+  let fixedTrace:PlanStep[]|undefined;
+  const fixedSteps=()=>{
+    if(fixedTrace)return fixedTrace;
   const preparation=step(state,'Prepare quality and augment socket',fixed.rows.filter(r=>r.name!==fixed.augment),rowCost(fixed.rows.filter(r=>r.name!==fixed.augment)),'Raise armour quality to '+spec.quality+'% before the final locking step. Socket preparation is charged only when no socket is recorded. Scrap count uses an explicitly labelled item-level model.');
   preparation.after.armourQuality=spec.quality;preparation.after.augmentSockets=1;
   const rune=step(preparation.after,'Socket '+fixed.augment,fixed.rows.filter(r=>r.name===fixed.augment),rowCost(fixed.rows.filter(r=>r.name===fixed.augment)),'The preservation table accounts for every effect of the original augment; no second socket is assumed.');rune.after.augments=[fixed.augment];
+    return fixedTrace=[preparation,rune];
+  };
   const materials=Object.fromEntries(fixed.rows.map(r=>[r.name,r.quantity]));
-  if(!spec.sanctify){const f=numericalFinish(input,state);if(f.cost==null)return[];return[{p:1,cost:fixed.cost+f.cost,risky:f.p<1?1:0,materials:{...materials,...(f.quantity?{'Divine Orb':f.quantity}:{})},steps:[preparation,rune]}];}
+  if(!spec.sanctify){const f=numericalFinish(input,state);if(f.cost==null)return[];return[{p:1,cost:fixed.cost+f.cost,risky:f.p<1?1:0,materials:{...materials,...(f.quantity?{'Divine Orb':f.quantity}:{})},get steps(){return fixedSteps();}}];}
   const sanc=spec.sanctify,divine=fresh(input,'Divine Orb'),omen=fresh(input,'Omen of Sanctification');
   if(!input.allowEstimates||input.objective==='guaranteed'||divine==null||omen==null)return[];
   const lock=fresh(input,"Hinekora's Lock"),canPreview=lock!=null&&divineResetSafe(input,state);
@@ -79,6 +84,10 @@ export function completionOutcomes(input:PlanInput,state:ItemState,candidate:Can
   for(const choice of choices){
     if(choice.p<=bestP+1e-14)continue;bestP=choice.p;
     const {setup,quantity,locks,resets,locked}=choice;
+    let trace:PlanStep[]|undefined;
+    const buildSteps=()=>{
+      if(trace)return trace;
+    const [preparation,rune]=fixedSteps();
     const checks=Object.entries(setup.floors).map(([id,values])=>input.data.mods.find(m=>m.id===id)!.lines.join(' / ')+' >= '+values.join(' to ')).join('; ');
     const prep=step(state,setup.ready?'Inspect the preparation values':'Roll the preparation values',quantity?[{name:'Divine Orb',quantity}]:[],quantity*divine,'Preparation checkpoints: '+checks+'. These are optimized intermediate values, not weaker final requirements. Frozen final stats remain fixed. Joint numeric-roll odds use the stated uniform-roll estimate.');
     prep.kind=setup.ready?'prepare':'roll';prep.probability=setup.ready?1:setup.pRoll;prep.chanceLabel=setup.ready?'Verified starting values meet this setup':'Estimated chance per Divine to meet all preparation checkpoints';prep.onMiss='Reroll only while ordinary rerolls preserve every achieved required stat. Check all preparation values together before the final step.';
@@ -91,7 +100,9 @@ export function completionOutcomes(input:PlanInput,state:ItemState,candidate:Can
       preview.kind='roll';preview.probability=setup.q;preview.chanceLabel='Estimated chance per preview to pass every final check';preview.onMiss='Do not Sanctify a rejected preview. Disable the omen before clearing foresight with an ordinary Divine, restore preparation values, then retry.';steps.push(preview);
     }
     steps.push(finish);
-    result.push({p:choice.p,cost:choice.cost,risky:(setup.ready?1:2),materials:{...materials,'Divine Orb':quantity+resets+1,'Omen of Sanctification':1,...(locked?{"Hinekora's Lock":locks}:{})},steps});
+      return trace=steps;
+    };
+    result.push({p:choice.p,cost:choice.cost,risky:(setup.ready?1:2),materials:{...materials,'Divine Orb':quantity+resets+1,'Omen of Sanctification':1,...(locked?{"Hinekora's Lock":locks}:{})},get steps(){return buildSteps();}});
   }
   return result;
 }

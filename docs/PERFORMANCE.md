@@ -1,29 +1,37 @@
 # Performance measurements
 
-Measured January 1, 2027 on the development Windows PC. Listing availability and computer load change between runs. These measurements describe this workload, not a speed guarantee for every item or computer.
+Measured January 1, 2027 on the development Windows PC. Listings, server quotas and computer load change between runs. These measurements describe a six-modifier glove workload, not a speed guarantee for every item or computer.
 
 ## Fresh comparison
 
-The forced fresh Massive Mitts comparison took **128.681 seconds**. The price scan took about 71.2 seconds, while calculation ran alongside it; about 57.6 seconds of calculation remained afterward. All 26 selected starting items completed evaluation: 24 had priced routes and two were rejected. The full expected material and replacement-item ledger matched the recommended total. The UI retained its 11-step guide and remaining-RNG notice.
+The preceding 0.4.0 build took **128.681 seconds**, including a 71.2-second fresh price scan. It evaluated all 26 selected starting items: 24 priced routes and two rejected items. It made 17 searches and 28 listing fetches, plus one reference-data request.
 
-The scan made 17 search requests and 28 listing fetches, plus a reference-data request. There were no reported retries, failed trade requests or cached trade responses.
+The final 0.4.1 build completed a forced fresh comparison in **46.574 seconds**: **44.119 seconds** for pricing, with calculation overlapping the scan, followed by **2.455 seconds** of remaining calculation. All **26 final starting items were freshly calculated at their final quoted prices**. There were 25 priced routes and one rejected item. Search/listing caches and the persistent calculation cache were bypassed for this test. No trade failures, upstream retries or cached trade responses were reported. The full material and replacement-item ledger matched the recommended total exactly. The guide retained its 11 steps and six explicitly random steps.
 
-The live search headers allowed 15 requests per rolling 60 seconds from the IP, alongside account and longer-window limits. Seventeen fresh search requests cannot fit within 60 seconds under that limit. The app preserves the search set and waits. It does not drop searches, use another identity or ignore cooldowns to meet a timing target. The service can change these limits; its headers take priority. See the [provider's rate-limit documentation](https://www.pathofexile.com/developer/docs#rate-limits).
+Earlier 0.4.1 development builds measured 71.641, 65.737 and 60.213 seconds before the final scheduling changes. Live listing sets changed between runs. These are end-to-end measurements, not a controlled CPU-only comparison. The under-minute result applies to this measured workload; service cooldowns, other item graphs or computer load can still make another run take longer.
+
+## Combining searches without losing coverage
+
+Identical request bodies share one result within a scan. Selected groups can also use an OR-union availability search, preserving the same base, item level, online status, corruption restrictions, sort and common required stats. Only an exact empty union proves that every original search is empty. Positive, truncated, inexact or failed union responses fall back to every original search. Each purpose retains its own local stat checks and listing sample. This does not merge positive ranked samples or discard searches based on a partial result.
+
+The final combined live run used 13 search requests and 26 listing fetches, plus a reference-data request. That compares with 17 searches in the preceding build. Savings depend on actual market availability; a positive union can require its original child searches as well.
 
 ## Calculation work
 
-A controlled heavy-item calculation decreased from 38.118 to 23.967 seconds with the same numerical inputs, cost, probability and 17,932 states. The changes share immutable modifier rows, avoid repeated clearing of already-absent roll values, reduce state-key allocation, and use dense Float64 arrays for repeated cost passes. The complete graph remains available for the material ledger and guide. Action order, outcome order, protection checks and arithmetic precision are retained.
+The solver shares immutable modifier rows and exact acquisition kernels, avoids repeated clearing of absent roll values, reduces canonical-key allocation, and uses dense Float64 arrays for repeated cost passes. It materializes the full ledger and guide from the selected policy. Finishing instructions are built lazily; a comparison against the previous implementation preserves terminal costs, probabilities, materials and every guide step.
 
-A separate full 26-candidate reference replay took 76.230 seconds after row sharing and state-key changes, versus 90.639 seconds for the prior engine. That replay preceded the final dense-array change. It retained all previously priced costs, probabilities and state coverage. It used controlled historical values outside the live app, with no API requests.
+Pure computation overlaps the serialized market queue. Jobs for provisional items that leave the selected set are stopped; any returning final item is calculated again. When a craft requires a particular fracture, generic partials without that modifier are queued but deferred during pricing so clean bases and fracture-specific items start sooner. Finalization releases every selected item, including those deferred generic partials. On machines reporting at least eight CPU threads, a third worker can process occupied, already-fractured items while the two regular workers handle larger graphs. That worker never accepts an unfractured item. Every final candidate must complete before the comparison is ranked. Worker scheduling changes neither the crafting action set nor required-stat protection.
 
-The final crafting regression suite passed 242 tests across 27 files. This is functional and regression evidence; it is not a claim that every possible PoE2 crafting mechanic or weight has been measured.
+A controlled heavy-item calculation in the preceding build decreased from 38.118 to 23.967 seconds with the same numerical inputs, cost, probability and 17,932 states. A separate 26-candidate reference replay decreased from 90.639 to 76.230 seconds before the dense-array change, retaining previously priced costs, probabilities and state coverage. Those replays used fixed historical values and made no API requests.
+
+The local suite passed 261 tests before the final scheduling change; its 10 focused scheduling tests also passed afterward. The clean release build runs the full suite again. Regression coverage includes an input with 26,766 states, the full material ledger, required-stat protection, original-kernel comparisons, combined-search fallback and worker cancellation. This does not establish measured weights for every possible game mechanic.
 
 ## Cached comparisons
 
-The preceding build's full matching comparison completed in 66 ms, and 107 ms after an app restart, with no trade requests. Those numbers measure cache reuse, not fresh pricing or fresh calculation. Data, item-state, required-stat or numeric-price changes invalidate the relevant calculation cache. Original search and item timestamps expire after five minutes; currency quotes expire after 35 minutes. Reuse does not renew those timestamps.
+The preceding build's full matching comparison completed in 66 ms, and 107 ms after an app restart, with no trade requests. Those numbers measure cache reuse, not fresh pricing or fresh calculation. Changed item states, required stats, data or numerical prices invalidate the relevant calculation cache. Original search and listing timestamps expire after five minutes; currency quotes expire after 35 minutes. Reuse does not renew those timestamps. A forced fresh scan bypasses both search and initial listing caches, while still sharing duplicate requests inside that scan.
 
 ## Request pacing
 
-The desktop has one serialized trade queue shared by its windows. Pacing is measured between request starts; it waits for the response before sending the next request, so network latency does not add a second spacing delay. Learned policy cadence, rolling-window budgets, reserved quota headroom, server timeouts and Retry-After remain enforced. Matching pending requests share their response.
+One serialized trade queue is shared by the app's windows. It follows every observed server policy and rolling-window budget, reserves quota headroom and respects cooldowns and Retry-After. Endpoints sharing a policy share its budget. Verified endpoint policies can use their own allowed cadence; missing or ambiguous headers retain a conservative global fallback. Requests never overlap on the network.
 
-The current release does **not** meet an unconditional fresh-full-comparison target of under one minute. Work on calculation speed can reduce CPU time, but cannot remove a provider-imposed wait while preserving the full fresh search set.
+The observed limits included 15 search requests per rolling minute from the IP, alongside shorter account and longer-window limits. The service can change them; current headers take priority. See the [provider's rate-limit documentation](https://www.pathofexile.com/developer/docs#rate-limits). Faster calculation cannot remove an imposed cooldown, and no build can promise that the service will never return a rate-limit response.
