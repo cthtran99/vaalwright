@@ -4,6 +4,20 @@ import type {SearchResult} from '../price-check/trade/pathofexile-trade';
 
 export interface MarketQuery {mode:'finished'|'partial'|'scratch';label:string;body:ReturnType<typeof makeQuery>;required?:Target[];fractured?:Target;fracturedTargets?:Target[];proofGroup?:'near-finish'|'paired-fractures'}
 type Body=MarketQuery['body'];
+// Partition an AND of OR groups into an exact union of smaller requests. Every
+// branch keeps every required stat, numeric bound, base/status filter and sort.
+// Finished-item callers fetch the original sample size from EACH branch; their
+// union therefore contains the original union's cheapest sample, not a truncated
+// mixture of independently ranked lists.
+export function partitionExactQuery(body:Body,budget=2048):Body[]{
+ if(!Number.isFinite(budget)||budget<1||body.query.stats.some(g=>g.type!=='count'||g.value?.min!==1||'max' in g.value||!g.filters.length))return[body];
+ const combinations=body.query.stats.reduce((n,g)=>n*g.filters.length,1);if(combinations<=budget)return[body];
+ let index=-1;for(let i=0;i<body.query.stats.length;i++)if(body.query.stats[i].filters.length>1&&(index<0||body.query.stats[i].filters.length>body.query.stats[index].filters.length))index=i;
+ if(index<0)return[body];
+ const group=body.query.stats[index],width=Math.max(1,Math.floor(budget/(combinations/group.filters.length))),result:Body[]=[];
+ for(let i=0;i<group.filters.length;i+=width){const stats=body.query.stats.map((g,j)=>j===index?{...g,filters:g.filters.slice(i,i+width)}:g);result.push(...partitionExactQuery({...body,query:{...body.query,stats}},budget));}
+ return result;
+}
 const canonical=(value:unknown):unknown=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,canonical(v)])):value;
 const key=(value:unknown)=>JSON.stringify(canonical(value));
 // Prove an OR-union of conjunctions without weakening any child predicate.

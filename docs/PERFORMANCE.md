@@ -2,7 +2,23 @@
 
 Measured January 1, 2027 on the development Windows PC. Listings, server quotas and computer load change between runs. These measurements describe a six-modifier glove workload, not a speed guarantee for every item or computer.
 
-## Fresh comparison
+## Cross-class fresh comparisons in 0.4.2
+
+Each test used an existing six-modifier target unchanged, including the ring's numerical physical-damage floor. The final build completed all selected starting-item calculations at their final quoted prices. No search/listing cache responses, persistent calculation reuse, failed trade requests or upstream retries were reported. These are examples with fetched market samples, not an exhaustive search of every listing or a guarantee for all items and computers.
+
+| Item class and base | Full fresh comparison | Final starting items | Priced / rejected |
+| --- | ---: | ---: | ---: |
+| Two-hand sword — Regalia Longsword | 22.075 s | 9 | 5 / 4 |
+| Ring — Prismatic Ring | 33.339 s | 9 | 5 / 4 |
+| Helmet — Cryptic Helm | 28.557 s | 9 | 6 / 3 |
+
+Every priced route passed the displayed-step required-stat protection checks and an independent recomputation of its complete material and replacement-item ledger. Remaining RNG stayed visible. No finished match was verified in these fetched samples; the complete finished searches were still executed. That does not establish that no finished item exists elsewhere on trade.
+
+The initial weapon and helmet tests exposed rejected finished-item queries. Their timings are excluded from the passing results. The correction distinguishes mapped local item stats from different global stats, including both lines of a hybrid defence affix. Oversized finished predicates are partitioned into an exact union of smaller queries; no required filter or value bound is removed. Each branch fetches the original sample size. The combined branch samples therefore retain the original union's cheapest sample before local item verification and final price sorting. Partial-item samples and the crafting action graph keep their existing coverage.
+
+The final local regression suite passed **267 tests across 31 files**. Tests include exact predicate equivalence, cheapest-union sample retention, hybrid-stat bounds and every valid stat source. The shared quota-aware trade queue and required-stat protection rules are unchanged.
+
+## Earlier glove comparison in 0.4.1
 
 The preceding 0.4.0 build took **128.681 seconds**, including a 71.2-second fresh price scan. It evaluated all 26 selected starting items: 24 priced routes and two rejected items. It made 17 searches and 28 listing fetches, plus one reference-data request.
 

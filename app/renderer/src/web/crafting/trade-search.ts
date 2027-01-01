@@ -3,7 +3,7 @@ import {modText} from './items';
 import {maxCatalystQuality} from './catalysts';
 import {goalPresent,satisfies,preparationPresent,frozenFinal} from './goals';
 import {affixCaps} from './model';
-export interface StatMapping { ids?: string[]; searchable?: boolean; reason?: string }
+export interface StatMapping { ids?: string[]; text?:string; searchable?: boolean; reason?: string }
 export interface MappingFile { classes: Record<string, Record<string, StatMapping>>; dynamic?: Record<string, {id:string;type:string}[]> }
 export function makeQuery(data: ClassData, variant: string, baseName: string, itemLevel: number, targets: Target[], mappings: MappingFile, mode: 'finished' | 'partial' | 'scratch',baseRarity:'normal'|'magic'='normal',source?:'fractured') {
   const groups = targets.flatMap(target => {
@@ -12,6 +12,16 @@ export function makeQuery(data: ClassData, variant: string, baseName: string, it
     const tier = mod.tiers[variant]?.find(t => t.tier === target.tier);
     return mod.lines.flatMap((line,index)=>{
       let ids=mappings.dynamic?.[modText(line)]?.filter(row=>source?row.type===source:mod.section==='crafted'?row.type==='crafted':mod.section==='desecrated'?row.type==='desecrated':true).map(row=>row.id) ?? [];
+      // Text normalization intentionally removes annotations for item parsing.
+      // A class-mapped Local stat must nevertheless keep its trade identity:
+      // global Attack Speed is a different effect, not another source of the
+      // required local weapon affix. Retain every matching source namespace.
+      const localMappings=Object.values(mappings.classes[data.class]??{}).filter(row=>row.text&&/\(Local\)/i.test(row.text)&&modText(row.text)===modText(line));
+      if(localMappings.length){
+        const mapped=new Set(localMappings.flatMap(row=>row.ids??[]).map(id=>id.slice(id.indexOf('.')+1)));
+        const local=ids.filter(id=>mapped.has(id.slice(id.indexOf('.')+1)));
+        if(local.length)ids=local;
+      }
       if (!source && !ids.length && index===0) ids=map?.ids??[];
       if (!ids.length) return [];
       const single=(line.match(/#/g)?.length??0)===1;

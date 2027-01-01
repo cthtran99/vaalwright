@@ -1,4 +1,4 @@
-import {createSearchPlan,type MarketQuery} from './trade-search-plan';
+import {createSearchPlan,partitionExactQuery,type MarketQuery} from './trade-search-plan';
 import {quoteRefreshBatches} from './quote-refresh';
 import {MarketCache,marketScopeKey} from './market-cache';
 import {matchesCompletion} from './completion';
@@ -91,7 +91,10 @@ export async function loadMarket(args: {
   const preparedTargets=targets.map(t=>{const tiers=args.completion?.sanctify&&t.rollFloor&&!t.exactTier?data.mods.find(m=>m.id===t.mod)!.tiers[variant]?.filter(r=>satisfiesPreparation({mod:t.mod,tier:r.tier},t,{data,variant,completion:args.completion})):[];return{...t,tier:tiers?.length?Math.max(...tiers.map(r=>r.tier)):t.tier,rollFloor:undefined};});
   const finishedTargets=args.completion?.sanctify?targets.map(t=>({...t,exactTier:false,rollFloor:args.completion!.sanctify!.finalFloors[t.mod]})):targets;
   // Validate all searches before issuing any price request.
-  const queries:MarketQuery[] = (['finished', 'partial', 'scratch'] as const).map(mode => ({ mode,label:mode as string, body: makeQuery(data, variant, baseName, itemLevel, mode==='finished'?finishedTargets:mode==='partial'?preparedTargets:targets, mappings, mode) }));
+  const queries:MarketQuery[] = (['finished', 'partial', 'scratch'] as const).flatMap(mode => {
+    const body=makeQuery(data,variant,baseName,itemLevel,mode==='finished'?finishedTargets:mode==='partial'?preparedTargets:targets,mappings,mode),parts=mode==='finished'?partitionExactQuery(body):[body];
+    return parts.map((body,i)=>({mode,label:parts.length>1?`${mode} ${i+1}/${parts.length}`:mode as string,body}));
+  });
   const acquired=targets.filter(t=>data.mods.find(m=>m.id===t.mod)?.section==='acquired');
   if(acquired.length){const body=makeQuery(data,variant,baseName,itemLevel,acquired,mappings,'partial');body.query.stats=makeQuery(data,variant,baseName,itemLevel,acquired,mappings,'finished').query.stats;if(body.query.stats.length)queries.push({mode:'partial',label:'Existing Berserking prefix',body,required:acquired});}
   if(args.objective&&args.objective!=='cost'){
