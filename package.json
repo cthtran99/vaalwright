@@ -5,7 +5,7 @@
   "description": "Item pricing and protected crafting plans for Path of Exile 2",
   "license": "MIT",
   "scripts": {
-    "setup": "npm --prefix app/main ci && npm --prefix app/renderer ci",
+    "setup": "npm --prefix app/main ci && npm --prefix app/renderer ci --legacy-peer-deps",
     "build": "npm --prefix app/renderer run build && npm --prefix app/main run build",
     "test": "npm --prefix app/renderer run test:crafting",
     "package:win": "npm --prefix app/main run package -- --dir --win --x64 --publish never --config electron-builder.workbench.yml"
