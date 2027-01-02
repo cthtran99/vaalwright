@@ -3,6 +3,7 @@ export interface TradeReply {
   headers: Record<string, string | string[] | undefined>;
   body: Uint8Array;
 }
+export interface TradeQueueState {cooldownUntil?:number;onCooldown?:(until:number)=>void}
 type Send = (signal: AbortSignal) => Promise<TradeReply>;
 const aborted = () => new DOMException("Cancelled", "AbortError");
 const header = (headers: TradeReply["headers"], name: string) => {
@@ -71,7 +72,11 @@ export class TradeRequestQueue {
   private endpointPolicies = new Map<string, string>();
   private next = 0;
   private cooldown = 0;
-  constructor(private ttl = 5 * 60000) {}
+  constructor(private ttl = 5 * 60000,private state:TradeQueueState={}) {
+    if(Number.isFinite(state.cooldownUntil)&&state.cooldownUntil!>Date.now())this.cooldown=state.cooldownUntil!;
+  }
+  private holdCooldown(until:number){if(Number.isFinite(until)&&until>this.cooldown){this.cooldown=until;this.state.onCooldown?.(until);}}
+  private cooldownReply():TradeReply{return{status:429,headers:{'retry-after':String(Math.max(1,Math.ceil((this.cooldown-Date.now())/1000))),'x-vaalwright-cooldown-until':String(this.cooldown),'x-vaalwright-local-cooldown':'1','x-tembrune-observed-at':'0','x-tembrune-rate-retries':'0'},body:new TextEncoder().encode(JSON.stringify({error:{code:3,message:'Trade is cooling down.'}}))};}
   clearCache() {
     this.cache.clear();
   }
@@ -82,6 +87,7 @@ export class TradeRequestQueue {
     if (row && row.expires<=Date.now()) this.cache.delete(key);
   }
   private copy(reply: TradeReply, source: string): TradeReply {
+    if(header(reply.headers,'x-vaalwright-local-cooldown')==='1')source='cooldown';
     const headers: TradeReply["headers"] = {
       ...reply.headers,
       "x-tembrune-trade-source": source,
@@ -140,8 +146,11 @@ export class TradeRequestQueue {
         if(period<=10){shortWindow=true;spacing = Math.max(spacing, Math.ceil((1250 * period) / max) + 100);}
         const state = states.find((s) => s[1] === period);
         if(!state||state.length<3||state.some(n=>!Number.isFinite(n)))verified=false;
-        if (state && state[0] >= max - 1)
-          deadline = Math.max(deadline, (history.find(t=>t>now-period*1000)??now) + period * 1000 + 1000);
+        const reserve=period>=60?Math.min(Math.max(1,max-1),Math.max(2,Math.ceil(max*.05))):1;
+        if (state && state[0] >= max - reserve)
+          // Server counters can include traffic from other clients. A local
+          // request expiring cannot prove when those unseen hits will expire.
+          deadline = Math.max(deadline, (period>=60?now:(history.find(t=>t>now-period*1000)??now)) + period * 1000 + 1000);
       }
       if(!validRule)verified=false;
     }
@@ -162,11 +171,8 @@ export class TradeRequestQueue {
       now,
     );
     if (reply.status === 429)
-      this.cooldown = Math.max(
-        this.cooldown,
-        now + Math.max(delay, delay ? 0 : 60000) + 1000,
-      );
-    else if (delay) this.cooldown = Math.max(this.cooldown, now + delay + 1000);
+      this.holdCooldown(now + Math.max(delay, delay ? 0 : 60000) + 1000);
+    else if (delay) this.holdCooldown(now + delay + 1000);
   }
   request(
     key: string,
@@ -178,6 +184,7 @@ export class TradeRequestQueue {
     if (signal?.aborted) return Promise.reject(aborted());
     const cached = this.cached(key,maxAge);
     if (cached) return Promise.resolve(this.copy(cached, "cache"));
+    if(this.cooldown>Date.now())return Promise.resolve(this.copy(this.cooldownReply(),'cooldown'));
     let job = this.pending.get(key);
     const shared = !!job;
     if (!job) {
@@ -187,6 +194,7 @@ export class TradeRequestQueue {
         .then(async () => {
           const cached = this.cached(key,maxAge);
           if (cached) return cached;
+          if(this.cooldown>Date.now())return this.cooldownReply();
           for (let attempt = 0; ; attempt++) {
             if (controller.signal.aborted) throw aborted();
             let delay = this.waitTime(endpoint);
@@ -203,7 +211,8 @@ export class TradeRequestQueue {
             let reply:TradeReply;
             try{reply=await send(controller.signal);}finally{job!.started=false;}
             this.observe(endpoint, reply, startedAt);
-            if (reply.status === 429 && attempt < 2) {if(!job!.waiters)throw aborted();continue;}
+            // Return a throttle immediately. A fresh comparison must stop;
+            // never hide a 429 behind an automatic delayed retry.
             const stamped = {
               ...reply,
               headers: {
@@ -211,6 +220,7 @@ export class TradeRequestQueue {
                 "x-tembrune-observed-at": String(Date.now()),
                 "x-tembrune-rate-retries": String(attempt),
                 "x-vaalwright-dispatched-at": String(startedAt),
+                ...(this.cooldown>Date.now()?{'x-vaalwright-cooldown-until':String(this.cooldown)}:{}),
               },
             };
             if (reply.status === 200) {

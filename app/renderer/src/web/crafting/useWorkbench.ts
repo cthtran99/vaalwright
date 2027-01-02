@@ -103,7 +103,7 @@ export function useWorkbench(config: Widget) {
   }
   function captureSnapshot():CraftSnapshot|null{
     if(!data.value)return null;
-    return JSON.parse(JSON.stringify({className:className.value,baseName:baseName.value,itemLevel:itemLevel.value,targets:targets.value,objective:objective.value,catalystEstimates:catalystEstimates.value,allowEstimates:allowEstimates.value,trials:trials.value,budget:budget.value,league:league.value,rawText:rawText.value,imported:imported.value,importPrice:importPrice.value,importKind:importKind.value,manualBase:manualBase.value,manualPrices:manualPrices.value,source:craftSource.value??undefined,completion:completion.value,prices:prices.value,market:market.value??undefined,calculationVersion:5,result:result.value?{route:winner.value,unranked:unranked.value}:undefined}));
+    return JSON.parse(JSON.stringify({className:className.value,baseName:baseName.value,itemLevel:itemLevel.value,targets:targets.value,objective:objective.value,catalystEstimates:catalystEstimates.value,allowEstimates:allowEstimates.value,trials:trials.value,budget:budget.value,league:league.value,rawText:rawText.value,imported:imported.value,importPrice:importPrice.value,importKind:importKind.value,manualBase:manualBase.value,manualPrices:manualPrices.value,source:craftSource.value??undefined,completion:completion.value,prices:prices.value,market:market.value??undefined,calculationVersion:6,result:result.value?{route:winner.value,unranked:unranked.value}:undefined}));
   }
   async function restoreSnapshot(snapshot:CraftSnapshot){
     cancel(false);clearTimeout(debounce);const restoreRequest=++importOperation;importing=true;
@@ -119,8 +119,8 @@ export function useWorkbench(config: Widget) {
       const v=loaded.bases.find(b=>b.name===snapshot.baseName)!.variant;
       const missing=targets.value.filter(t=>!loaded.mods.some(m=>m.id===t.mod&&m.tiers[v]?.some(row=>row.tier===t.tier)));
       if(missing.length)throw new Error('Some saved modifier tiers have changed. Review this bookmark before pricing it.');
-      await nextTick();if(restoreRequest!==importOperation)return;market.value=snapshot.calculationVersion===5&&snapshot.market?structuredClone(snapshot.market):null;prices.value={...(snapshot.prices??snapshot.market?.prices??{})};
-      result.value=snapshot.calculationVersion===5&&snapshot.result?{routes:snapshot.result.route?[structuredClone(snapshot.result.route)]:[],rejected:[],conditionalRoutes:[],coverage:[],complete:false,unranked:snapshot.result.unranked?structuredClone(snapshot.result.unranked):undefined}:null;
+      await nextTick();if(restoreRequest!==importOperation)return;market.value=snapshot.calculationVersion===6&&snapshot.market?structuredClone(snapshot.market):null;prices.value={...(snapshot.prices??snapshot.market?.prices??{})};
+      result.value=snapshot.calculationVersion===6&&snapshot.result?{routes:snapshot.result.route?[structuredClone(snapshot.result.route)]:[],rejected:[],conditionalRoutes:[],coverage:[],complete:false,unranked:snapshot.result.unranked?structuredClone(snapshot.result.unranked):undefined}:null;
       error.value='';clock.value=Date.now();status.value=market.value?'Saved simulation. Prices are a snapshot; refresh before spending.':'Saved craft target. Check prices to calculate the route.';
       await nextTick();
     }finally{if(restoreRequest===importOperation)importing=false;}

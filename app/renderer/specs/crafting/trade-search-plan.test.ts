@@ -1,9 +1,31 @@
 import {describe,it,expect,vi} from 'vitest';
-import {createSearchPlan,emptyUnion,partitionExactQuery,type MarketQuery} from '../../src/web/crafting/trade-search-plan';
+import {createSearchPlan,emptyUnion,emptyProof,expandExactQueries,partitionExactQuery,type MarketQuery} from '../../src/web/crafting/trade-search-plan';
+import {TradeRequestError} from '../../src/web/price-check/trade/trade-error';
 const stat=(id:string)=>({type:'count',value:{min:1},filters:[{id,value:{min:2}}]});
 function query(id:string):MarketQuery{return{mode:'partial',label:id,proofGroup:'paired-fractures',body:{query:{status:{option:'securable'},type:'Test base',stats:[stat('fractured.common'),stat(id)],filters:{type_filters:{filters:{rarity:{option:'nonunique'},ilvl:{min:81}}},misc_filters:{filters:{corrupted:{option:'false'},mirrored:{option:'false'},sanctified:{option:'false'},identified:{option:'true'}}},trade_filters:{filters:{collapse:{option:'true'}}}}},sort:{price:'asc'}}};}
 const answer=(total=0,result:string[]=[],inexact=false)=>({id:'query',total,result,inexact,observedAt:123});
 describe('full-coverage shared trade searches',()=>{
+ it('stops availability proofs immediately on a throttle without fallback pricing calls',async()=>{
+  const error=new TradeRequestError({code:3,message:'Rate limit exceeded'},new Response('{}',{status:429,headers:{'x-vaalwright-cooldown-until':String(Date.now()+60000)}})),queries=[query('life'),query('armour')],fetcher=vi.fn().mockRejectedValue(error),plan=createSearchPlan(queries,fetcher);
+  await expect(plan.search(queries[0])).rejects.toBe(error);expect(fetcher).toHaveBeenCalledTimes(1);expect(error.message).toContain('Trade is cooling down.');
+ });
+ it('partitions preparation searches while preserving their eligibility and sample metadata',()=>{
+  const original=query('a');original.label='Required modifier before fracturing';original.required=[{mod:'life',tier:1}];original.fracturedTargets=[{mod:'life',tier:1}];original.body.query.stats=Array.from({length:6},(_,i)=>({type:'count',value:{min:1},filters:Array.from({length:4},(_,j)=>({id:i+':'+j,value:{min:i+1}}))}));
+  const parts=expandExactQueries([original]);expect(parts).toHaveLength(2);
+  for(const part of parts){expect(part.mode).toBe('partial');expect(part.required).toEqual(original.required);expect(part.fracturedTargets).toEqual(original.fracturedTargets);expect(part.sourceLabel).toBe(original.label);expect(part.proofGroup).toBe(original.proofGroup);expect(part.body.query.stats).toHaveLength(6);expect(part.body.query.stats.reduce((n,g)=>n*g.filters.length,1)).toBeLessThanOrEqual(2048);}
+ });
+ it('uses only a complete empty superset to suppress expensive finished branches',async()=>{
+  const original=query('a');original.mode='finished';original.proofGroup='finished';original.body.query.stats=Array.from({length:6},(_,i)=>({type:'count',value:{min:1},filters:Array.from({length:5},(_,j)=>({id:i+':'+j,value:{min:i+1}}))}));
+  const parts=expandExactQueries([original]),proof=emptyProof(parts)!;expect(proof.query.stats.length).toBeGreaterThan(0);expect(proof.query.stats.length).toBeLessThan(original.body.query.stats.length);expect(proof.query.stats.reduce((n,g)=>n*g.filters.length,1)).toBeLessThanOrEqual(2048);
+  const fetcher=vi.fn(async(_body:MarketQuery['body'])=>answer()),plan=createSearchPlan(parts,fetcher);for(const part of parts)expect((await plan.search(part)).combined).toBe(true);expect(fetcher).toHaveBeenCalledTimes(1);expect(fetcher.mock.calls[0][0]).toEqual(proof);
+  const nonempty=vi.fn().mockResolvedValueOnce(answer(1,['superset-only'])).mockResolvedValue(answer()),fallback=createSearchPlan(parts,nonempty);for(const part of parts)expect((await fallback.search(part)).combined).toBe(false);expect(nonempty.mock.calls.slice(1).map(c=>c[0])).toEqual(parts.map(p=>p.body));
+ });
+ it('does not prove across different mutability restrictions',()=>{
+  const a=query('a'),b=query('b');b.body.query.filters.misc_filters.filters.corrupted!.option='true';expect(emptyProof([a,b])).toBeUndefined();
+ });
+ it('runs small finished splits directly without an extra availability request',async()=>{
+  const a=query('a'),b=query('b');a.mode=b.mode='finished';a.proofGroup=b.proofGroup='finished';const fetcher=vi.fn(async()=>answer()),plan=createSearchPlan([a,b],fetcher);for(const q of [a,b])expect((await plan.search(q)).combined).toBe(false);expect(fetcher).toHaveBeenCalledTimes(2);
+ });
  it('partitions complex finished predicates exactly while retaining the cheapest union sample',()=>{
   const body=query('unused').body;body.query.stats=Array.from({length:4},(_,i)=>({type:'count',value:{min:1},filters:['a','b'].map(source=>({id:i+source,value:{min:i+2}}))}));
   const parts=partitionExactQuery(body,4);expect(parts).toHaveLength(4);for(const p of parts){expect({...p,query:{...p.query,stats:[]}}).toEqual({...body,query:{...body.query,stats:[]}});expect(p.query.stats).toHaveLength(4);expect(p.query.stats.reduce((n,g)=>n*g.filters.length,1)).toBeLessThanOrEqual(4);for(let i=0;i<4;i++)expect(p.query.stats[i].filters.every(f=>f.value.min===i+2)).toBe(true);}

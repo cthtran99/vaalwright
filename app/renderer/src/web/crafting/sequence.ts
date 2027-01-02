@@ -21,6 +21,10 @@ interface Edge {p:number;state:PlannedState;trace?:PlanStep[]}
 // Keep lazy trace forwarding outside the solver's closure. A getter created
 // inside actions() would retain the entire completed graph through its scope.
 function previewEdge(edge:Edge,state:PlannedState,p:number):Edge{return{p,state,get trace(){return edge.trace;}};}
+function fillerEdge(p:number,parent:ItemState,row:ItemState['mods'][number],rarity:ItemState['rarity'],setup:'fracture'|'breach'):Edge{
+  let child:PlannedState|undefined;
+  return{p,get state(){return child??={...parent,rarity,...(setup==='fracture'?{fractureSetup:true}:{breachSetup:true}),mods:[...parent.mods,row]};},set state(value){child=value;}};
+}
 interface Action {target?:Target;kind:PlanStep['kind'];label:string;names:string[];cost:number;edges:Edge[];protection:number;quantities?:Record<string,number>;note?:string;catalystQuality?:number;risky?:number;displayProbability?:number;chanceLabel?:string;onMiss?:string}
 
 function previewWithNote(preview:Action,action:Action):Action{
@@ -29,7 +33,7 @@ function previewWithNote(preview:Action,action:Action):Action{
  // action, not a completed graph. Only displayed instructions need the text.
  return Object.defineProperty(preview,'note',{enumerable:true,get(){return note??='Disable Divine-affecting omens. Start each preview with an ordinary Divine reset, then apply Hinekora’s Lock. Activate the exact crafting omen setup and inspect '+action.names.join(' + ')+'. Commit only a required outcome with every earlier required stat intact. '+(action.kind==='fracture'?'Accepted fracture: '+action.chanceLabel?.replace('Random fracture: ','')+'. ':'')+'Existing unfrozen tier ranges either always meet their final floor or cannot yet meet it; resets cannot lose an achieved final stat. Estimated repeated independent previews use the normal modifier weights. Quantities include all Locks and resets; the crafting currency and its omen are spent only once on an accepted preview. RNG remains in preview count and cost; finite spending is not guaranteed.';}});
 }
-interface Node {p:number;cost:number;risky:number;materials:Record<string,number>;action?:Action;children?:{edge:Edge;node:Node}[];catalystEstimate?:boolean;completion?:PlanStep[]}
+interface Node {p:number;cost:number;risky:number;materials:Record<string,number>;action?:Action;sourceIndex?:number;children?:{edge:Edge;node:Node}[];catalystEstimate?:boolean;completion?:PlanStep[]}
 // Display traces are materialized only for the selected terminal policy.
 function completionNode(f:CompletionOutcome):Node{return{p:f.p,cost:f.cost,risky:f.risky,materials:f.materials,get completion(){return f.steps;}};}
 const grades=[
@@ -77,6 +81,21 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
   const hit=(s:ItemState,t:Target)=>{const index=goalNumbers.get(t);return useMask&&index!=null?!!(stateMask(s)&(1<<index)):s.mods.some(row=>accepts(row,t));};
   if(input.completion?.sanctify&&candidate.state.mods.some(r=>r.fractured&&!input.targets.some(t=>frozenFinal(r,t,input))))return null;
   if(input.targets.some(t=>byId.get(t.mod)?.section==='acquired'&&!hit(candidate.state,t)))return null;
+  // A complete preserving policy from a smaller legal subset is an upper
+  // bound, never the recommendation. The full pass below retains any action
+  // that could improve it. Failure costs zero in the fractional objective;
+  // c > bound * sum(outcome mass) is therefore provably dominated for every
+  // valuation at or below this legal upper bound, even with free future craft.
+  let ceiling=Infinity;
+  if(!targetOnlyFracture&&!input.completion&&input.targets.length>=5){
+    try{
+      const incumbent=optimizeSequence(input,candidate,true,fractureCache);
+      if(incumbent?.expectedCost!=null&&Number.isFinite(incumbent.expectedCost))ceiling=incumbent.expectedCost;
+    }catch(error){
+      // An optional incumbent cannot prevent the full search from running.
+      if(!(error instanceof Error)||!error.message.startsWith('This craft exceeds the current search capacity.'))throw error;
+    }
+  }
   let requiredMask=0;for(const t of input.targets)requiredMask|=1<<goalNumbers.get(t)!;
   const complete=(s:ItemState)=>useMask?(stateMask(s)&requiredMask)===requiredMask:input.targets.every(t=>hit(s,t));
   const protectedRows=new WeakMap<ItemState,ItemState['mods']>();
@@ -95,12 +114,12 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
   for(const floor of [0,35,44,50,70])pools.set(floor,normalMods(data,variant).flatMap(mod=>eligibleTiers(mod,variant,candidate.itemLevel,floor).map(tier=>{
     const id=mod.id+':'+tier.tier,known=poolRows.get(id);if(known)return known;
     const row={mod:mod.id,tier:tier.tier},goals=sourceGoals.map(t=>satisfies(row,t,data,variant));
-    const bits=familyBits.get(mod.id)!;const entry:PoolRow={mod,tier,goalMask:ordinaryMasks.get(mod.id)?.get(tier.tier)??0,strictProtected:goals.some(Boolean),familyLo:bits.lo,familyHi:bits.hi,fillerKey:mod.id+':'+goals.join(',')+(input.targets.some(t=>t.rollFloor&&satisfies(row,t,data,variant))?':'+tier.tier:'')};poolRows.set(id,entry);return entry;
+    const bits=familyBits.get(mod.id)!;const entry:PoolRow={mod,tier,goalMask:ordinaryMasks.get(mod.id)?.get(tier.tier)??0,strictProtected:goals.some(Boolean),familyLo:bits.lo,familyHi:bits.hi,fillerKey:mod.id+':'+goals.join(',')+':level='+tier.ilvl+(input.targets.some(t=>t.rollFloor&&satisfies(row,t,data,variant))?':'+tier.tier:'')};poolRows.set(id,entry);return entry;
   })));
   const rollContext=createRollContext(input,candidate.itemLevel,{accepts,present:hit,protected:row=>useMask?!!rowMask(row):sourceGoals.some(t=>hit({rarity:'Rare',mods:[row]},t)),append:(s,r)=>appendState(s,r.mod,r.tier,s.rarity,undefined,undefined,!!r.crafted)});
   const snapshot=session?JSON.stringify([data,variant,input.baseName,input.itemLevel,input.targets,input.completion,input.objective,input.allowEstimates,input.catalystEstimates,input.prices,Object.values(input.prices).map(p=>!!p&&p.observedAt<=Date.now()&&Date.now()-p.observedAt<=35*60000)]):'';
   if(session&&session.snapshot!==snapshot){session.snapshot=snapshot;session.group=undefined;session.cache=undefined;}
-  const group=sequenceGroup(candidate)+':'+targetOnlyFracture;
+  const group=sequenceGroup(candidate)+':'+targetOnlyFracture+':'+ceiling;
   if(session?.cache&&session.cache.actions.size>50000){session.group=undefined;session.cache=undefined;}
   const shared=session?.group===group&&session.cache?session.cache:{actions:new Map<string,Action[]>(),reusable:new Set<string>(),completion:new Map<string,ReturnType<typeof completionOutcomes>>(),stateKeys:new WeakMap<PlannedState,string>(),rowKeys:new WeakMap<ItemState['mods'][number],number>(),rowIds:new Map<string,number>(),estimates:false};
   if(session){session.group=group;session.cache=shared;}
@@ -112,6 +131,9 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
   let estimates=shared.estimates,limited=false,enumeratedStates=0;const cache=shared.actions;
   const {stateKeys,rowKeys,rowIds}=shared;
   let rowTypeCount=0;const rowTypes=new Map([...byId].map(([id,m])=>[id,new Map((m.tiers[variant]??[]).map(t=>[t.tier,rowTypeCount++]))]));
+  const tierLevels=new Map([...byId].map(([id,m])=>[id,new Map((m.tiers[variant]??[]).map(t=>[t.tier,t.ilvl]))])),highTiers=new Map<number,Map<string,number>>();
+  const coalesceHighJunk=safe&&!input.completion&&!input.catalystEstimates&&input.targets.every(t=>!t.rollFloor&&byId.get(t.mod)?.section==='normal');
+  function highJunkTier(mod:string,level:number){let tiers=highTiers.get(level);if(!tiers){tiers=new Map();for(const [id,m]of byId)if(m.section==='normal')for(const t of m.tiers[variant]??[])if(t.ilvl>=level&&t.ilvl<=candidate.itemLevel&&!(ordinaryMasks.get(id)?.get(t.tier)??sourceGoals.some(g=>satisfies({mod:id,tier:t.tier},g,data,variant))))tiers.set(id,t.tier);highTiers.set(level,tiers);}return tiers.get(mod);}
   let appended=new WeakMap<ItemState,Map<number|string,PlannedState>>();
   const appendedRows=new Map<number,ItemState['mods'][number]>(),resetRows=new WeakMap<ItemState['mods'][number],ItemState['mods'][number]>();
   function resetRow(row:ItemState['mods'][number],keepFrozen=true){
@@ -125,12 +147,20 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
   }
   const key=(s:PlannedState)=>{
     let known=stateKeys.get(s);if(known!=null)return known;
+    // After the sole fracture, achieved normal targets cannot be removed by
+    // these preserving policies. Their minimum unfrozen modifier level can
+    // only fall as more targets are added. Unwanted natural rows at or above
+    // that threshold can never be safely Whittled, now or later. Their exact
+    // tier has no other modeled effect: keep their family, side and flags,
+    // and coalesce only this provably indistinguishable high-level bucket.
+    const protectedLevel=coalesceHighJunk&&s.mods.some(r=>r.fractured)?Math.min(...s.mods.filter(r=>!r.fractured&&rowMask(r)!==0).map(r=>tierLevels.get(r.mod)!.get(r.tier)!)):Infinity;
     // At most six rows: insertion order avoids per-state map/sort callbacks
     // while producing exactly the same numeric canonical row ordering.
     const ids:number[]=[];
     for(const r of s.mods){
       let id=rowKeys.get(r);
       if(id==null){const plain=rowTypes.get(r.mod)!.get(r.tier)!*16+(r.fractured?1:0)+(r.crafted?2:0)+(r.desecrated?4:0)+(r.unrevealed?8:0);id=plain;if(r.values){const signature=plain+':'+r.values.join(',');id=rowIds.get(signature);if(id==null){id=rowTypeCount*16+rowIds.size;rowIds.set(signature,id);}}rowKeys.set(r,id);}
+      if(Number.isFinite(protectedLevel)&&!r.fractured&&!r.crafted&&!r.desecrated&&!r.unrevealed&&!r.values&&rowMask(r)===0&&tierLevels.get(r.mod)!.get(r.tier)!>=protectedLevel){const tier=highJunkTier(r.mod,protectedLevel);if(tier!=null)id=rowTypes.get(r.mod)!.get(tier)!*16;}
       let at=ids.length;ids.push(id);while(at>0&&ids[at-1]>id){ids[at]=ids[at-1];at--;}ids[at]=id;
     }
     known=[s.rarity,s.fractureSetup,s.breachSetup,s.quality?.type,s.quality?.amount].join(':');for(const id of ids)known+=':'+id;
@@ -141,6 +171,11 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
   // as before; determine uniqueness once for this immutable input, not once
   // per reachable item state.
   const uniqueCurrencies=currencies.filter(c=>currencies.filter(e=>e.name===c.name).length===1);
+  const currencyInfo=currencies.flatMap(essence=>{const outcome=outcomeOf(essence,variant),mod=outcome&&byId.get(outcome.mod);return outcome&&mod?[{essence,outcome,mod,strict:new Set(input.targets.filter(t=>satisfies(outcome,t,data,variant))),preparation:new Set(input.targets.filter(t=>accepts(outcome,t)))}]:[];});
+  const uniqueCurrencyInfo=currencyInfo.filter(row=>uniqueCurrencies.includes(row.essence));
+  const strictTiers=new Map([...byId].map(([id,m])=>[id,new Set((m.tiers[variant]??[]).filter(t=>input.targets.some(goal=>satisfies({mod:id,tier:t.tier},goal,data,variant))).map(t=>t.tier))]));
+  const strictHit=(r:ItemState['mods'][number])=>!r.unrevealed&&!!strictTiers.get(r.mod)?.has(r.tier);
+
   if(input.completion?.sanctify&&candidate.state.mods.some(r=>r.fractured)){
     // A second fracture is unavailable. Do not enumerate every order around a
     // held source-required family that cannot reach its preparation goal and
@@ -152,22 +187,33 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     }
   }
   const breach=breachEssence(data,variant),useCatalysts=!!input.catalystEstimates&&input.allowEstimates&&['Rings','Amulets'].includes(data.class);
+  type DrawSummary={valid:boolean;estimated:boolean;total:number;fillers?:{p:number;mod:string;tier:number}[]};
+  type PoolInfo={valid:boolean;total:number;annul:{p:number;names:string[];cost:number}[];annulMass:number;chaosMass:number};
+  const familyPools=new Map<string,PoolRow[]>(),poolDraws=new WeakMap<PoolRow[],DrawSummary>();
+  const poolInformation=new WeakMap<PoolRow[],Map<string,PoolInfo>>();
+  function poolDraw(pool:PoolRow[]){
+    const known=poolDraws.get(pool);if(known)return known;
+    const valid=!pool.some(e=>e.tier.weightSource==='unknown'||!(e.tier.weight!>0)||(!input.allowEstimates&&['estimate','community'].includes(e.tier.weightSource))),total=pool.reduce((n,e)=>n+e.tier.weight!,0);
+    const value:DrawSummary={valid,total,estimated:pool.some(e=>['estimate','community'].includes(e.tier.weightSource))};poolDraws.set(pool,value);return value;
+  }
   function actions(s:PlannedState):Action[]{
     const id=key(s),cached=cache.get(id);if(cached)return cached;
-    const result:Action[]=[],remaining=input.targets.filter(t=>!hit(s,t)),families=useFamilyBits?undefined:new Set(s.mods.flatMap(r=>byId.get(r.mod)!.family));
+    const result:Action[]=[],remaining=input.targets.filter(t=>!hit(s,t)),relevantCurrencies=currencyInfo.filter(row=>remaining.some(t=>row.strict.has(t))),families=useFamilyBits?undefined:new Set(s.mods.flatMap(r=>byId.get(r.mod)!.family));
     let familyLo=0,familyHi=0;const counts={prefix:0,suffix:0};for(const r of s.mods){counts[byId.get(r.mod)!.kind]++;if(useFamilyBits){const bits=familyBits.get(r.mod)!;familyLo|=bits.lo;familyHi|=bits.hi;}}
     const blocked=(mod:Mod)=>{if(!useFamilyBits)return mod.family.some(f=>families!.has(f));const bits=familyBits.get(mod.id)!;return!!((bits.lo&familyLo)||(bits.hi&familyHi));};
     const missingMask=useMask?requiredMask&~stateMask(s):0,legalPools=new Map<string,PoolRow[]>();
-    function legalPool(floor:number,rarity:ItemState['rarity'],side?:Side){const id=floor+':'+rarity+':'+side;let rows=legalPools.get(id);if(!rows){const limit=rarity==='Magic'?magicCaps:caps;rows=(pools.get(floor)??[]).filter(e=>(!side||e.mod.kind===side)&&counts[e.mod.kind]<limit[e.mod.kind]&&(useFamilyBits?!(e.familyLo&familyLo)&&!(e.familyHi&familyHi):!e.mod.family.some(f=>families!.has(f))));legalPools.set(id,rows);}return rows;}
+    function legalPool(floor:number,rarity:ItemState['rarity'],side?:Side){const limit=rarity==='Magic'?magicCaps:caps;if(!side){if(counts.prefix>=limit.prefix)side='suffix';else if(counts.suffix>=limit.suffix)side='prefix';}const id=floor+':'+rarity+':'+side;let rows=legalPools.get(id);if(!rows){const sharedId=useFamilyBits?[familyLo,familyHi,counts.prefix,counts.suffix,id].join(':'):undefined;rows=sharedId?familyPools.get(sharedId):undefined;if(!rows){rows=(pools.get(floor)??[]).filter(e=>(!side||e.mod.kind===side)&&counts[e.mod.kind]<limit[e.mod.kind]&&(useFamilyBits?!(e.familyLo&familyLo)&&!(e.familyHi&familyHi):!e.mod.family.some(f=>families!.has(f))));if(sharedId)familyPools.set(sharedId,rows);}legalPools.set(id,rows);}return rows;}
     const goodPoolRow=(e:PoolRow)=>useMask?!!(e.goalMask&missingMask):remaining.some(t=>accepts({mod:e.mod.id,tier:e.tier.tier},t));
     const unfrozen=s.mods.filter(r=>!r.fractured),lowestExistingLevel=Math.min(...unfrozen.map(r=>byId.get(r.mod)!.tiers[variant]!.find(t=>t.tier===r.tier)!.ilvl));
     const annulByKind=Object.fromEntries((['prefix','suffix'] as const).map(side=>{const names=!unfrozen.length?['Orb of Annulment']:unfrozen.every(r=>byId.get(r.mod)!.kind!==side)?[side==='prefix'?'Omen of Sinistral Annulment':'Omen of Dextral Annulment','Orb of Annulment']:[];return[side,{names,cost:names.length?price(names):null}];})) as Record<Side,{names:string[];cost:number|null}>;
     const repairable=(e:PoolRow)=>!goodPoolRow(e)&&!e.strictProtected&&e.tier.ilvl<lowestExistingLevel;
-    const information=new WeakMap<PoolRow[],{valid:boolean;total:number;annul:{p:number;names:string[];cost:number}[];annulMass:number;chaosMass:number}>();
+    const information=new WeakMap<PoolRow[],PoolInfo>();
+    const informationKey=useMask?[missingMask,lowestExistingLevel,annulByKind.prefix.names.join('|'),annulByKind.prefix.cost,annulByKind.suffix.names.join('|'),annulByKind.suffix.cost].join(':'):undefined;
     function poolInfo(pool:PoolRow[]){let info=information.get(pool);if(info)return info;
-      const valid=!pool.some(e=>!(e.tier.weight!>0)||e.tier.weightSource==='unknown'||!input.allowEstimates&&['estimate','community'].includes(e.tier.weightSource)),total=pool.reduce((n,e)=>n+e.tier.weight!,0);
+      let across=poolInformation.get(pool);if(informationKey&&across?.has(informationKey)){info=across.get(informationKey)!;information.set(pool,info);return info;}
+      const {valid,total}=poolDraw(pool);
       const annul=valid&&total?pool.filter(e=>!goodPoolRow(e)&&!e.strictProtected&&annulByKind[e.mod.kind].cost!=null).map(e=>({p:e.tier.weight!/total,names:annulByKind[e.mod.kind].names,cost:annulByKind[e.mod.kind].cost!})):[];
-      info={valid,total,annul,annulMass:annul.reduce((n,e)=>n+e.p,0),chaosMass:valid&&total?pool.filter(repairable).reduce((n,e)=>n+e.tier.weight!/total,0):0};information.set(pool,info);return info;
+      info={valid,total,annul,annulMass:annul.reduce((n,e)=>n+e.p,0),chaosMass:valid&&total?pool.filter(repairable).reduce((n,e)=>n+e.tier.weight!/total,0):0};information.set(pool,info);if(informationKey){if(!across){across=new Map();poolInformation.set(pool,across);}across.set(informationKey,info);}return info;
     }
 
     const cap=maxCatalystQuality(data,variant,input.baseName,s);
@@ -185,18 +231,17 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
       if(price(names,quantities)==null)return;
       const limit=rarity==='Magic'?magicCaps:caps;
       const pool=legalPool(floor,rarity,side);
-      if(pool.some(e=>e.tier.weightSource==='unknown'||!(e.tier.weight!>0)||(!input.allowEstimates&&['estimate','community'].includes(e.tier.weightSource))))return;
-      if(pool.some(e=>['estimate','community'].includes(e.tier.weightSource)))estimates=true;
+      const summary=poolDraw(pool);if(!summary.valid)return;
+      if(summary.estimated)estimates=true;
       const weight=(e:typeof pool[number])=>e.tier.weight!*(catalyst&&favours(e.mod,catalyst)?catalystMultiplier(quality):1);
-      const total=pool.reduce((sum,e)=>sum+weight(e),0);if(!total)return;
+      const total=catalyst?pool.reduce((sum,e)=>sum+weight(e),0):summary.total;if(!total)return;
       const edges:Edge[]=[];
       if(filler){
         // During fracture preparation, keep all legal rolls, not just targets.
         // Coalesce tiers only when they have identical target satisfaction;
         // family/side/crafted/fracture effects remain separate states.
-        const groups=new Map<string,{p:number;mod:string;tier:number}>();
-        for(const e of pool){const id=e.fillerKey;const row=groups.get(id)??{p:0,mod:e.mod.id,tier:e.tier.tier};row.p+=weight(e)/total;row.tier=Math.max(row.tier,e.tier.tier);groups.set(id,row);}
-        for(const row of groups.values())edges.push({p:row.p,state:appendState(s,row.mod,row.tier,rarity,setup)});
+        if(!summary.fillers){const groups=new Map<string,{p:number;mod:string;tier:number}>();for(const e of pool){const row=groups.get(e.fillerKey)??{p:0,mod:e.mod.id,tier:e.tier.tier};row.p+=e.tier.weight!/total;row.tier=Math.max(row.tier,e.tier.tier);groups.set(e.fillerKey,row);}summary.fillers=[...groups.values()];}
+        for(const outcome of summary.fillers){const rowId=rowTypes.get(outcome.mod)!.get(outcome.tier)!*2;let row=appendedRows.get(rowId);if(!row){row={mod:outcome.mod,tier:outcome.tier};appendedRows.set(rowId,row);}edges.push(fillerEdge(outcome.p,s,row,rarity,setup));}
       }else{
       for(const target of remaining){const good=pool.filter(e=>useMask?!!(e.goalMask&(1<<goalNumbers.get(target)!)):accepts({mod:e.mod.id,tier:e.tier.tier},target));if(!good.length)continue;
         const outcomes=target.rollFloor?good.map(e=>({p:weight(e)/total,tier:e.tier.tier})):[{p:good.reduce((sum,e)=>sum+weight(e),0)/total,tier:good[good.length-1].tier.tier}];
@@ -245,7 +290,7 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     function fracture(){
       const pool=s.mods.filter(r=>!r.desecrated&&!r.unrevealed&&byId.get(r.mod)?.section!=='desecrated');
       if(s.rarity!=='Rare'||pool.length<4||s.mods.some(r=>r.fractured))return;
-      const eligible=pool.filter(r=>input.targets.some(t=>input.completion?.sanctify?frozenFinal({...r,fractured:true},t,input):!t.rollFloor&&satisfies(r,t,data,variant)));
+      const eligible=pool.filter(r=>input.completion?.sanctify?input.targets.some(t=>frozenFinal({...r,fractured:true},t,input)):input.targets.some(t=>!t.rollFloor&&satisfies(r,t,data,variant)));
       const sets=eligible.map(r=>[r]);if(eligible.length>1)sets.push(eligible);
       for(const accepted of sets){
         const edges:Edge[]=accepted.map(r=>({p:1/pool.length,state:{...s,fractureSetup:false,mods:s.mods.map(m=>m.mod===r.mod?{...m,fractured:true}:m)}}));
@@ -275,9 +320,9 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
         }
       }
     }
-    for(const essence of uniqueCurrencies){
+    for(const info of uniqueCurrencyInfo){const {essence,outcome}=info;
       if(s.breachSetup&&essence!==breach?.essence)continue;
-      const outcome=outcomeOf(essence,variant),target=outcome?remaining.find(t=>accepts(outcome,t)):undefined,qualitySetup=wantsBreach&&essence===breach?.essence;
+      const target=remaining.find(t=>info.preparation.has(t)),qualitySetup=wantsBreach&&essence===breach?.essence;
       if(!outcome||!target&&!qualitySetup)continue;
       const mod=byId.get(outcome.mod)!;
       if(s.rarity==='Magic'&&!essence.removes&&!essence.alloy&&!blocked(mod)&&counts[mod.kind]<caps[mod.kind]){
@@ -301,8 +346,8 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     result.push(...safeChaosActions(input,s,candidate.itemLevel,rollContext),...doubleExaltations(input,s,candidate.itemLevel,rollContext));
     const reveals=nativePrefixDesecrations(input,s,candidate.itemLevel);if(reveals.length){estimates=true;result.push(...reveals);}
     if(input.completion?.sanctify)result.push(...earlyFractures(input,s,candidate.itemLevel,fractureCache));
-    const needsSwap=!!input.completion?.sanctify&&!s.mods.some(r=>r.mod===input.completion!.sanctify!.requiredFracture&&r.fractured)||remaining.some(t=>currencies.some(e=>e.removes&&outcomeOf(e,variant)&&satisfies(outcomeOf(e,variant)!,t,data,variant)))||wantsBreach&&price(['Essence of the Breach'])!=null;
-    if(price(['Fracturing Orb'])!=null&&(!safe||!result.some(a=>(a.kind==='essence'||a.label.startsWith('Raise quality cap'))&&a.edges.reduce((n,e)=>n+e.p,0)>=1-1e-12))&&needsSwap&&!s.mods.some(r=>r.fractured)&&s.mods.some(r=>input.targets.some(t=>satisfies(r,t,data,variant)))){
+    const needsSwap=!!input.completion?.sanctify&&!s.mods.some(r=>r.mod===input.completion!.sanctify!.requiredFracture&&r.fractured)||relevantCurrencies.some(row=>row.essence.removes)||wantsBreach&&price(['Essence of the Breach'])!=null;
+    if(price(['Fracturing Orb'])!=null&&(!safe||!result.some(a=>(a.kind==='essence'||a.label.startsWith('Raise quality cap'))&&a.edges.reduce((n,e)=>n+e.p,0)>=1-1e-12))&&needsSwap&&!s.mods.some(r=>r.fractured)&&s.mods.some(strictHit)){
       if(s.mods.filter(r=>!r.desecrated&&!r.unrevealed&&byId.get(r.mod)?.section!=='desecrated').length<4){
         if(!targetOnlyFracture&&!input.completion?.sanctify)for(const g of grades){if(s.rarity==='Magic')draw([g.regal],g.rareFloor,'Rare',undefined,undefined,true);if(s.rarity==='Rare')draw([g.exalt],g.rareFloor,'Rare',undefined,undefined,true);}
       }else fracture();
@@ -310,7 +355,7 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     if(s.rarity==='Rare'||s.rarity==='Magic'){
       // Clear a conflicting crafted/family modifier only from a removal pool
       // containing no required mods. All possible removals must preserve them.
-      const conflicts=s.mods.filter(r=>canConsiderBreach&&price(['Essence of the Breach'])!=null&&(r.crafted||byId.get(r.mod)?.section==='crafted')||remaining.some(t=>{const wanted=byId.get(t.mod)!;return byId.get(r.mod)!.family.some(f=>wanted.family.includes(f))||byId.get(r.mod)!.kind===wanted.kind&&remaining.filter(t=>byId.get(t.mod)!.kind===wanted.kind).length>caps[wanted.kind]-counts[wanted.kind];})||currencies.some(e=>{const o=outcomeOf(e,variant),m=o&&byId.get(o.mod);return !!o&&!!m&&remaining.some(t=>satisfies(o,t,data,variant))&&(r.crafted||byId.get(r.mod)!.family.some(f=>m.family.includes(f)));}));
+      const conflicts=s.mods.filter(r=>canConsiderBreach&&price(['Essence of the Breach'])!=null&&(r.crafted||byId.get(r.mod)?.section==='crafted')||remaining.some(t=>{const wanted=byId.get(t.mod)!;return byId.get(r.mod)!.family.some(f=>wanted.family.includes(f))||byId.get(r.mod)!.kind===wanted.kind&&remaining.filter(t=>byId.get(t.mod)!.kind===wanted.kind).length>caps[wanted.kind]-counts[wanted.kind];})||relevantCurrencies.some(({mod})=>r.crafted||byId.get(r.mod)!.family.some(f=>mod.family.includes(f))));
       for(const side of [undefined,'prefix','suffix'] as const){
         const pool=removable(s,context(()=>0,[]),side);
         if(!pool.length||!pool.some(row=>conflicts.some(c=>c.mod===row.mod.mod))||pool.some(row=>[...input.targets,...(input.completion?.sanctify?.protectedTargets??[])].some(t=>hit({rarity:s.rarity,mods:[row.mod]},t))))continue;
@@ -324,7 +369,7 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
       }
     }
     const previewPrice=price(["Hinekora's Lock",'Divine Orb']);
-    if(input.allowEstimates&&input.objective!=='guaranteed'&&previewPrice!=null&&divineResetSafe(input,s)){
+    if(input.allowEstimates&&input.objective!=='guaranteed'&&previewPrice!=null&&previewPrice<=ceiling&&divineResetSafe(input,s)){
       const frozenBefore=new Set(s.mods.filter(r=>r.fractured).map(r=>r.mod)),previewFrames=new WeakMap<PlannedState,PlannedState>();
       function previewFrame(frame:PlannedState):PlannedState{
         const known=previewFrames.get(frame);if(known)return known;
@@ -359,7 +404,66 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
   // Compile every reachable supported action once. Fractional-cost passes need
   // only probability and cost; material ledgers and traces do not affect rank.
   // Build those exactly once from the selected policy after convergence.
-  interface Vertex {state:PlannedState;options:Node[];actions:{action:Action;next:number[]}[]}
+  let root:Node;
+  if(Number.isFinite(ceiling)){
+    // Evaluate the same acyclic policy space lazily at each fractional value.
+    // Bounds apply only to this pass. A later value starts a new memo, so an
+    // action dominated now is reconsidered whenever the valuation changes.
+    interface Entry {state:PlannedState;p:number;cost:number;action?:Action;sourceIndex?:number;children?:{edge:Edge;entry:Entry}[];finish?:Node}
+    let final:Entry|undefined;
+    for(let iteration=0,value=ceiling;iteration<24;iteration++){
+      const memo=new Map<string,Entry>(),visiting=new Set<string>();
+      enumeratedStates=0;
+      function solve(state:PlannedState):Entry{
+        const id=key(state),known=memo.get(id);if(known)return known;
+        if(visiting.has(id))throw new Error('A crafting policy contains a state cycle. No approximate result was returned.');
+        visiting.add(id);
+        const entry:Entry={state,p:0,cost:0};let bestScore=0;
+        if(complete(state)){
+          const f=numericalFinish(input,state);
+          if(f.cost!=null&&f.cost-value<=1e-11*Math.max(1,f.cost,Math.abs(value))){const finish:Node={p:1,cost:f.cost,risky:f.p<1?1:0,materials:f.quantity?{'Divine Orb':f.quantity}:{}};entry.p=1;entry.cost=f.cost;entry.finish=finish;}
+        }else{
+          enumeratedStates++;if(memo.size+visiting.size>1000000)throw new Error('This craft exceeds the current search capacity. Your targets are unchanged; no complete comparison was returned.');
+          if(useMask&&state.mods.every(r=>rowMask(r)!==0))shared.reusable.add(id);
+          const available=actions(state);appended.delete(state);if(!shared.reusable.has(id))cache.delete(id);
+          for(let sourceIndex=0;sourceIndex<available.length;sourceIndex++){
+            const action=available[sourceIndex];
+            const suffix=new Float64Array(action.edges.length+1);for(let e=action.edges.length-1;e>=0;e--)suffix[e]=suffix[e+1]+action.edges[e].p;
+            const margin=1e-12*(action.edges.length+1)*Math.max(1,action.cost,Math.abs(value*suffix[0]));
+            let cost=action.cost,p=0,dominated=false;const children:{edge:Edge;entry:Entry}[]=[];
+            for(let e=0;e<action.edges.length;e++){
+              // A child costs at least zero and succeeds at most once. This
+              // optimistic score includes every unvisited outcome, even one
+              // with no legal completion. Strictly worse bounds cannot win.
+              if(cost-value*p-value*suffix[e]>bestScore+margin){dominated=true;break;}
+              const edge=action.edges[e],child=solve(edge.state);children.push({edge,entry:child});p+=edge.p*child.p;cost+=edge.p*child.cost;
+            }
+            if(dominated||!p||input.objective==='guaranteed'&&p<1-1e-12)continue;
+            const score=cost-value*p,tolerance=1e-11*Math.max(1,Math.abs(cost),Math.abs(value*p));
+            if(score<bestScore-tolerance||(Math.abs(score-bestScore)<=tolerance&&p>entry.p)){bestScore=score;Object.assign(entry,{p,cost,action,children,sourceIndex});}
+          }
+        }
+        visiting.delete(id);memo.set(id,entry);return entry;
+      }
+      final=solve(candidate.state);appended=new WeakMap();
+      if(!final.p)return null;
+      const next=(candidate.price+final.cost)/final.p;if(!Number.isFinite(next))return null;
+      if(Math.abs(next-value)<=1e-8*Math.max(1,next))break;value=next;
+    }
+    const materialized=new Map<Entry,Node>();
+    function build(entry:Entry):Node{
+      const known=materialized.get(entry);if(known)return known;
+      if(entry.finish)return entry.finish;
+      const action=entry.action,node:Node={p:entry.p,cost:entry.cost,risky:0,materials:{},action,sourceIndex:entry.sourceIndex,children:[],catalystEstimate:action?.catalystQuality!=null};materialized.set(entry,node);
+      if(!action)return node;
+      for(const name of action.names)node.materials[name]=(node.materials[name]??0)+(action.quantities?.[name]??1);
+      let worstRisk=0;
+      for(const {edge,entry:childEntry} of entry.children??[]){const child=build(childEntry);node.children!.push({edge,node:child});node.catalystEstimate||=child.catalystEstimate;if(child.p>0)worstRisk=Math.max(worstRisk,child.risky);for(const [name,n]of Object.entries(child.materials))node.materials[name]=(node.materials[name]??0)+edge.p*n;}
+      node.risky=(action.risky??(action.edges.reduce((n,e)=>n+e.p,0)<1-1e-12?1:0))+worstRisk;return node;
+    }
+    root=build(final!);
+  }else{
+  interface Vertex {state:PlannedState;options:Node[];actions:{sourceIndex:number;cost:number;next:number[];masses:number[]}[]}
   const graph:Vertex[]=[],positions=new Map<string,number>(),order:number[]=[],visiting=new Set<number>();
   function compile(s:PlannedState):number{
     const id=key(s),known=positions.get(id);
@@ -376,10 +480,19 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     if(!stop&&!limited){
       enumeratedStates++;
       if(useMask&&s.mods.every(r=>rowMask(r)!==0))shared.reusable.add(id);
-      if(graph.length>300000)limited=true;
-      else for(const action of actions(s)){
-        const next:number[]=[];for(const edge of action.edges){if(limited)break;const child=compile(edge.state);next.push(child);edge.state=graph[child].state;}
-        if(limited)break;vertex.actions.push({action,next});
+      if(graph.length>1000000)limited=true;
+      else {
+        const available=actions(s);
+        appended.delete(s);
+        // Retain only target-only kernels across starting items. The graph
+        // needs costs and transitions, not every unused guide/action object.
+        if(!shared.reusable.has(id))cache.delete(id);
+        for(let sourceIndex=0;sourceIndex<available.length;sourceIndex++){
+          const action=available[sourceIndex],next:number[]=[],masses:number[]=[];
+          for(const edge of action.edges){if(limited)break;next.push(compile(edge.state));masses.push(edge.p);}
+          if(limited)break;
+          vertex.actions.push({sourceIndex,cost:action.cost,next,masses});
+        }
       }
     }
     visiting.delete(index);order.push(index);return index;
@@ -401,7 +514,7 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
   let actionAt=0,edgeAt=0;
   for(let i=0;i<graph.length;i++){
     vertexStarts[i]=actionAt;
-    for(const {action,next} of graph[i].actions){edgeStarts[actionAt]=edgeAt;actionCosts[actionAt++]=action.cost;for(let e=0;e<next.length;e++){children[edgeAt]=next[e];masses[edgeAt++]=action.edges[e].p;}}
+    for(const entry of graph[i].actions){edgeStarts[actionAt]=edgeAt;actionCosts[actionAt++]=entry.cost;for(let e=0;e<entry.next.length;e++){children[edgeAt]=entry.next[e];masses[edgeAt++]=entry.masses[e];}entry.masses=[];}
   }
   vertexStarts[graph.length]=actionAt;edgeStarts[actionAt]=edgeAt;
   function scorePolicy(value:number){
@@ -423,7 +536,7 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     }
   }
   // The same fractional objective, initial value, tolerance and iteration limit.
-  let value=1e80;
+  let value=Number.isFinite(ceiling)?ceiling:1e80;
   for(let iteration=0;iteration<24;iteration++){
     scorePolicy(value);const p=probabilities[rootIndex];if(!p)return null;
     const next=(candidate.price+costs[rootIndex])/p;if(!Number.isFinite(next))return null;
@@ -434,7 +547,16 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     const known=policyNodes.get(index);if(known)return known;
     const vertex=graph[index],choice=selected[index];
     if(choice<=0){const node:Node=choice===-1?vertex.options[0]:{p:0,cost:0,risky:Infinity,materials:{}};policyNodes.set(index,node);return node;}
-    const {action,next}=vertex.actions[choice-1],node:Node={p:probabilities[index],cost:costs[index],risky:0,materials:{},action,children:[],catalystEstimate:action.catalystQuality!=null};
+    const stored=vertex.actions[choice-1],next=stored.next,id=key(vertex.state),action=actions(vertex.state)[stored.sourceIndex];
+    appended.delete(vertex.state);
+    if(!shared.reusable.has(id))cache.delete(id);
+    if(!action||action.cost!==stored.cost||action.edges.length!==next.length)throw new Error('Crafting prices changed during calculation. Refresh before spending.');
+    const first=vertexStarts[index]+choice-1;
+    for(let e=0;e<next.length;e++){
+      if(action.edges[e].p!==masses[edgeStarts[first]+e]||key(action.edges[e].state)!==key(graph[next[e]].state))throw new Error('Crafting action regeneration changed an outcome. No partial comparison was returned.');
+      action.edges[e].state=graph[next[e]].state;
+    }
+    const node:Node={p:probabilities[index],cost:costs[index],risky:0,materials:{},action,children:[],catalystEstimate:action.catalystQuality!=null};
     policyNodes.set(index,node);
     for(const name of action.names)node.materials[name]=(node.materials[name]??0)+(action.quantities?.[name]??1);
     let worstRisk=0;
@@ -445,16 +567,28 @@ export function optimizeSequence(input:PlanInput,candidate:Candidate,targetOnlyF
     }
     node.risky=(action.risky??(action.edges.reduce((n,e)=>n+e.p,0)<1-1e-12?1:0))+worstRisk;return node;
   }
-  const root=materialize(rootIndex);if(!root.p)return null;
+  root=materialize(rootIndex);
+  }
+  if(!root.p)return null;
   shared.estimates=estimates;
   const steps:PlanStep[]=[];let node=root,state=candidate.state;
   while(node.action&&node.children?.length&&steps.length<64){
-    const action=node.action,branch=[...node.children].sort((a,b)=>{const mass=b.edge.p*b.node.p-a.edge.p*a.node.p;return Math.abs(mass)>1e-12?mass:b.node.p-a.node.p;})[0];if(!branch?.node.p)break;
-    if(branch.edge.trace){steps.push(...branch.edge.trace.map(t=>({...t,before:display(t.before),after:display(t.after)})));state=branch.edge.state;node=branch.node;continue;}
-    const target=action.target??input.targets.find(t=>!hit(state,t)&&hit(branch.edge.state,t));
+    let action=node.action;const branch=[...node.children].sort((a,b)=>{const mass=b.edge.p*b.node.p-a.edge.p*a.node.p;return Math.abs(mass)>1e-12?mass:b.node.p-a.node.p;})[0];if(!branch?.node.p)break;
+    let edge=branch.edge;
+    if(node.sourceIndex!=null){
+      // Rank equivalent filler states together, but render the actual physical
+      // continuation. Never let a representative tier change an untouched
+      // modifier in the instructions. Regeneration is checked before display.
+      const id=key(state);cache.delete(id);const regenerated=actions(state)[node.sourceIndex];appended.delete(state);cache.delete(id);
+      const actual=regenerated?.edges[node.children.indexOf(branch)];
+      if(!regenerated||regenerated.cost!==action.cost||regenerated.edges.length!==action.edges.length||!actual||actual.p!==edge.p||key(actual.state)!==key(edge.state))throw new Error('Equivalent crafting states produced different actions. No partial comparison was returned.');
+      action=regenerated;edge=actual;
+    }
+    if(edge.trace){steps.push(...edge.trace.map(t=>({...t,before:display(t.before),after:display(t.after)})));state=edge.state;node=branch.node;continue;}
+    const target=action.target??input.targets.find(t=>!hit(state,t)&&hit(edge.state,t));
     const probability=action.displayProbability??(action.kind==='roll'?action.edges.filter(e=>target&&hit(e.state,target)).reduce((sum,e)=>sum+e.p,0):action.edges.reduce((sum,e)=>sum+e.p,0));
-    steps.push({kind:action.kind,target,label:action.label,currencies:action.names,quantities:action.quantities,note:action.note,catalystQuality:action.catalystQuality,probability,protectionChance:action.protection,chanceLabel:action.chanceLabel??(action.displayProbability!=null?'Random initial draw: any remaining required modifier':action.kind==='prepare'?(action.label==='Fill a fracture slot'||action.label==='Add a removable modifier for Breach'?'Any legal filler accepted; shown modifier is one example':action.label.startsWith('Raise quality cap')?'Raise the quality cap and retain required mods':'Clear unwanted modifiers and retain required mods'):action.kind==='fracture'?'Lock a required modifier':action.kind==='roll'?'Random roll: any accepted tier of this modifier':'Add this modifier and retain earlier targets'),cost:action.cost,before:display(state),after:display(branch.edge.state),onMiss:action.onMiss??'Stop and re-copy the actual item after a miss. Do not follow the shown successful branch blindly.'});
-    state=branch.edge.state;node=branch.node;
+    steps.push({kind:action.kind,target,label:action.label,currencies:action.names,quantities:action.quantities,note:action.note,catalystQuality:action.catalystQuality,probability,protectionChance:action.protection,chanceLabel:action.chanceLabel??(action.displayProbability!=null?'Random initial draw: any remaining required modifier':action.kind==='prepare'?(action.label==='Fill a fracture slot'||action.label==='Add a removable modifier for Breach'?'Any legal filler accepted; shown modifier is one example':action.label.startsWith('Raise quality cap')?'Raise the quality cap and retain required mods':'Clear unwanted modifiers and retain required mods'):action.kind==='fracture'?'Lock a required modifier':action.kind==='roll'?'Random roll: any accepted tier of this modifier':'Add this modifier and retain earlier targets'),cost:action.cost,before:display(state),after:display(edge.state),onMiss:action.onMiss??'Stop and re-copy the actual item after a miss. Do not follow the shown successful branch blindly.'});
+    state=edge.state;node=branch.node;
   }
   if(node.completion)steps.push(...node.completion);
   const recipe:Recipe={id:'optimized-order',label:safe?'Preserve required modifiers':'Optimized modifier order',start:'magic',...grades[0],transmuteFloor:0,regalFloor:0,exaltFloor:0,steering:false,rescue:'none'};

@@ -1,5 +1,7 @@
 import type { Server } from "http";
 import { app, net, session } from "electron";
+import {readFileSync,writeFileSync,renameSync} from 'node:fs';
+import {join} from 'node:path';
 import type { Logger } from "./RemoteLogger";
 import {
   TradeRequestQueue,
@@ -26,7 +28,12 @@ const PROXY_HOSTS = [
 // eslint-disable-next-line @typescript-eslint/no-extraneous-class
 export class HttpProxy {
   constructor(server: Server, logger: Logger) {
-    const trades = new TradeRequestQueue();
+    const cooldownFile=join(app.getPath('userData'),'trade-cooldown.json');
+    let cooldownUntil:number|undefined;
+    try{const state=JSON.parse(readFileSync(cooldownFile,'utf8'));if(state.version===1&&Number.isFinite(state.until)&&state.until>Date.now())cooldownUntil=state.until;}catch{}
+    const trades = new TradeRequestQueue(undefined,{cooldownUntil,onCooldown:until=>{
+      try{writeFileSync(cooldownFile+'.tmp',JSON.stringify({version:1,until}),'utf8');renameSync(cooldownFile+'.tmp',cooldownFile);}catch{logger.write('Could not preserve the trade cooldown across restarts.');}
+    }});
     session.defaultSession.cookies.on("changed", (_event, cookie) => {
       if (
         PROXY_HOSTS.some(

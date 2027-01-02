@@ -24,6 +24,7 @@ import {
 } from "@/assets/data";
 import { ModifierType } from "@/parser/modifiers";
 import { Cache } from "./Cache";
+import {TradeRequestError} from './trade-error';
 import { parseAffixStrings } from "@/parser/Parser";
 import {
   CoreCurrency,
@@ -1310,7 +1311,7 @@ export async function requestTradeResultList(
 
     const _data = (await response.json()) as TradeResponse<SearchResult>;
     if (_data.error) {
-      throw new Error(_data.error.message);
+      throw new TradeRequestError(_data.error,response);
     } else {
       const originTime=Number(response.headers.get('x-tembrune-observed-at'));
       data = {..._data,observedAt:Number.isFinite(originTime)&&originTime>0&&originTime<=Date.now()?originTime:Date.now()};
@@ -1351,7 +1352,7 @@ export async function requestResults(
       result: Array<FetchResult | null>;
     }>;
     if (_data.error) {
-      throw new Error(_data.error.message);
+      throw new TradeRequestError(_data.error,response);
     } else {
       const originTime=Number(response.headers.get('x-tembrune-observed-at'));
       const observedAt=Number.isFinite(originTime)&&originTime>0&&originTime<=Date.now()?originTime:Date.now();

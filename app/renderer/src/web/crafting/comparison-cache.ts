@@ -11,7 +11,7 @@ function signature(input:PlanInput){
  // or random seed. Those controls are validated above; budget UI is derived
  // separately. Only priced exact results with null budget percentiles are kept.
  const {candidates,prices,budget,trials,seed,...math}=input;
- return JSON.stringify([1,math,candidates.map(({observedAt,url,...c})=>c),Object.entries(prices).map(([name,p])=>[name,p?.value])]);
+ return JSON.stringify([2,math,candidates.map(({observedAt,url,...c})=>c),Object.entries(prices).map(([name,p])=>[name,p?.value])]);
 }
 export class ComparisonCache {
  private entries=new Map<string,{at:number;result:PlanResult}>();

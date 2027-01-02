@@ -41,7 +41,9 @@ Equipment quotes come from trade listings. Currency and material values use a po
 
 Unknown or stale prices are not treated as free materials. Some probabilities are estimates. In particular, the supported normal-pool desecration model uses Craft of Exile's modeling approach; actual reveal weights remain unknown. Numerical rerolls, catalyst effects and Sanctification also have model assumptions. The app labels these estimates so you can decide whether to include them.
 
-The app shares one trade request queue across its windows, follows server quota headers and cooldowns, combines identical pending requests and reuses valid cached quotes without changing their timestamps. Shift-click **Find lowest cost** to request a fresh scan. A forced fresh six-modifier glove comparison measured 46.6 seconds with every final item freshly calculated and no failed trade requests or retries. The 0.4.2 tests measured 22.1 seconds for a weapon, 33.3 seconds for a ring and 28.6 seconds for a helmet, each with six required modifiers. A different comparison can exceed a minute when the calculation or provider limits require it. Cached timings do not describe a fresh run. See [performance notes](docs/PERFORMANCE.md).
+The app shares one trade request queue across its windows, follows server quota headers and combines identical pending requests. Valid cached quotes keep their original timestamps. Shift-click **Find lowest cost** to request a fresh scan.
+
+A provider error stops the comparison. A 429 is shown immediately, and its cooldown survives an app restart. Some six-modifier crafts also exceed the solver's capacity; those stop without a partial recommendation. Fresh comparisons are not guaranteed to finish within a minute. Build-specific results and limitations are in the [performance notes](docs/PERFORMANCE.md).
 
 Expected totals exclude resale proceeds and the value of your time. A high expected cost can be legitimate for a difficult endgame item; it is not a guarantee of completion within that budget.
 

@@ -1,4 +1,5 @@
-import {createSearchPlan,partitionExactQuery,type MarketQuery} from './trade-search-plan';
+import {createSearchPlan,expandExactQueries,type MarketQuery} from './trade-search-plan';
+import {isTradeRequestError} from '../price-check/trade/trade-error';
 import {quoteRefreshBatches} from './quote-refresh';
 import {MarketCache,marketScopeKey} from './market-cache';
 import {matchesCompletion} from './completion';
@@ -92,8 +93,8 @@ export async function loadMarket(args: {
   const finishedTargets=args.completion?.sanctify?targets.map(t=>({...t,exactTier:false,rollFloor:args.completion!.sanctify!.finalFloors[t.mod]})):targets;
   // Validate all searches before issuing any price request.
   const queries:MarketQuery[] = (['finished', 'partial', 'scratch'] as const).flatMap(mode => {
-    const body=makeQuery(data,variant,baseName,itemLevel,mode==='finished'?finishedTargets:mode==='partial'?preparedTargets:targets,mappings,mode),parts=mode==='finished'?partitionExactQuery(body):[body];
-    return parts.map((body,i)=>({mode,label:parts.length>1?`${mode} ${i+1}/${parts.length}`:mode as string,body}));
+    const body=makeQuery(data,variant,baseName,itemLevel,mode==='finished'?finishedTargets:mode==='partial'?preparedTargets:targets,mappings,mode);
+    return[{mode,label:mode as string,body,...(mode==='finished'?{proofGroup:'finished' as const}:{})}];
   });
   const acquired=targets.filter(t=>data.mods.find(m=>m.id===t.mod)?.section==='acquired');
   if(acquired.length){const body=makeQuery(data,variant,baseName,itemLevel,acquired,mappings,'partial');body.query.stats=makeQuery(data,variant,baseName,itemLevel,acquired,mappings,'finished').query.stats;if(body.query.stats.length)queries.push({mode:'partial',label:'Existing Berserking prefix',body,required:acquired});}
@@ -136,6 +137,7 @@ export async function loadMarket(args: {
       if(body.query.stats.length)queries.push({mode:'partial',label:'Breach quality-cap bases',body,fractured:breach.outcome});
     }
   }
+  queries.splice(0,queries.length,...expandExactQueries(queries));
   const economy = await economyFor(signal);
   progress('Refreshing currency and crafting-material prices…');
   assertActive(signal);
@@ -178,7 +180,7 @@ export async function loadMarket(args: {
     const url = `https://${poeWebApi()}/trade2/search/poe2/${encodeURIComponent(league)}/${encodeURIComponent(search.id)}`;
     links.push({ label:planned.combined?label+' (combined availability)':label, url });
     const rows:PricingResult[]=[];
-    const sample=fracturedTargets?40:fractured&&fractured.mod===args.completion?.sanctify?.requiredFracture?60:label==='Required modifier before fracturing'?30:fractured?20:10;
+    const sample=fracturedTargets?40:fractured&&fractured.mod===args.completion?.sanctify?.requiredFracture?60:(query.sourceLabel??label)==='Required modifier before fracturing'?30:fractured?20:10;
     for(let offset=0;offset<Math.min(sample,search.result.length);offset+=10){const ids=search.result.slice(offset,offset+10),missing=ids.filter(id=>!quotedListings.has(id));if(missing.length){assertActive(signal);for(const row of await requestResults(search.id,missing,{accountName:AppConfig().accountName,signal,maxAgeMs:args.forceRefresh?0:undefined}))quotedListings.set(row.id,row);}rows.push(...ids.flatMap(id=>quotedListings.get(id)??[]));}
     for (const row of rows) {
       assertActive(signal);
@@ -206,7 +208,7 @@ export async function loadMarket(args: {
         candidates.push({ id: row.id, label: `${item.baseType} · ${state.rarity} · ${state.mods.length} affixes · ilvl ${item.ilvl}`,baseName:item.baseType, kind: mode === 'scratch' ? 'scratch' : 'partial', price, state, itemLevel: item.ilvl, url: itemUrl,observedAt:row.observedAt });
       } catch (error) { warnings.push(`${mode}: skipped listing — ${(error as Error).message}`); }
     }
-    } catch(error) { if(signal.aborted)throw error;searchComplete=false;warnings.push(`${label} search failed: ${(error as Error).message}`); }
+    } catch(error) { if(signal.aborted||isTradeRequestError(error))throw error;searchComplete=false;warnings.push(`${label} search failed: ${(error as Error).message}`); }
     if(label==='scratch'&&!candidates.some(c=>c.kind==='scratch')&&!queries.some(q=>q.label==='Magic bases'))queries.push({mode:'scratch',label:'Magic bases',body:makeQuery(data,variant,baseName,itemLevel,targets,mappings,'scratch','magic')});
     args.prepare?.(chooseCandidates(),prices);
   }

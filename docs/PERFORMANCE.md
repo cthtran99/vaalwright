@@ -1,6 +1,18 @@
 # Performance measurements
 
-Measured January 1, 2027 on the development Windows PC. Listings, server quotas and computer load change between runs. These measurements describe a six-modifier glove workload, not a speed guarantee for every item or computer.
+Measured on the development Windows PC. Listings, server quotas and computer load change between runs. Results belong to the builds, goals and fetched samples described below; they are not a speed guarantee for every item or computer.
+
+## Changes and limits in 0.4.3
+
+Preparation searches now use the same exact predicate partitioning as finished-item searches. Identical requests still share one result. Complete empty availability proofs can eliminate redundant searches; nonempty results retain every original pricing query. Small finished splits run directly to avoid paying for an extra probe.
+
+The solver keeps distinct modifier levels when they affect safe Whittling repairs, uses compact transitions and shares immutable pool calculations. Cost bounds come from a legal complete policy, rather than a spending cap. A cheaper generic fracture route can still beat that initial policy. Tests compare costs, odds, material quantities and physical modifier preservation against separate exhaustive filler-tier enumeration.
+
+This does not solve every large craft within a minute. An offline six-target boots replay reached the one-million-state guard after **184.93 seconds**, using fixed historical numeric prices. It returned no recommendation. Those are calculation diagnostics, not a live-pricing benchmark.
+
+Development testing also encountered a real trade cooldown. The previous queue hid its first 429 while waiting to retry, so unfinished renderer reports did not expose that response. In 0.4.3, provider errors stop the comparison immediately. Throttles are not retried automatically; the server's deadline is saved locally and remains in effect after a restart. Near-exhausted long windows retain extra headroom and wait a full reported period because traffic from other clients cannot be timed from this app's request history.
+
+Old saved calculations and comparison-cache keys are invalidated. Item goals and required stats remain intact. The local regression suite passed 278 tests before the final small-split adjustment; all 17 request-plan tests passed afterward. Live acceptance across the full catalogue has not been established. Only completed, freshly calculated comparisons count as timing passes; a timeout or missing weight is not treated as a fast result.
 
 ## Cross-class fresh comparisons in 0.4.2
 
@@ -28,7 +40,7 @@ Earlier 0.4.1 development builds measured 71.641, 65.737 and 60.213 seconds befo
 
 ## Combining searches without losing coverage
 
-Identical request bodies share one result within a scan. Selected groups can also use an OR-union availability search, preserving the same base, item level, online status, corruption restrictions, sort and common required stats. Only an exact empty union proves that every original search is empty. Positive, truncated, inexact or failed union responses fall back to every original search. Each purpose retains its own local stat checks and listing sample. This does not merge positive ranked samples or discard searches based on a partial result.
+Identical request bodies share one result within a scan. Selected groups can also use an OR-union availability search or common-condition superset, preserving the same base, item level, online status, corruption restrictions and sort. Only a complete empty response suppresses the original searches. Positive, truncated or inexact responses retain every original pricing request. Provider errors stop the comparison; optional network failures can fall back to the original requests. Each purpose retains its own local stat checks and listing sample. Positive ranked samples are not substituted for their child searches.
 
 The final combined live run used 13 search requests and 26 listing fetches, plus a reference-data request. That compares with 17 searches in the preceding build. Savings depend on actual market availability; a positive union can require its original child searches as well.
 

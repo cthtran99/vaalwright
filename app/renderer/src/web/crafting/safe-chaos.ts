@@ -17,6 +17,7 @@ export function safeChaosActions(input:PlanInput,state:ItemState,itemLevel:numbe
   const removalOptions=[{rows:removable,names:[] as string[],label:'Chaos'},...(['prefix','suffix'] as const).map(side=>({rows:removable.filter(r=>byId.get(r.mod)!.kind===side),names:[side==='prefix'?'Omen of Sinistral Erasure':'Omen of Dextral Erasure'],label:side+' Erasure'}))];
   if(removable.every(r=>level(r)!=null)){const lowest=Math.min(...removable.map(r=>level(r)!));removalOptions.push({rows:removable.filter(r=>level(r)===lowest),names:['Omen of Whittling'],label:'Whittling'});}
   const remaining=input.targets.filter(t=>!context.present(state,t));
+  const remainingMask=input.targets.reduce((mask,t,i)=>mask|(remaining.includes(t)?1<<i:0),0);
   for(const option of removalOptions){
     if(!option.rows.length||option.rows.some(protectedRow)||!priced(option.names))continue;
     for(const grade of [{name:'Chaos Orb',floor:0},{name:'Greater Chaos Orb',floor:35},{name:'Perfect Chaos Orb',floor:50}]){
@@ -27,15 +28,15 @@ export function safeChaosActions(input:PlanInput,state:ItemState,itemLevel:numbe
       for(const removed of option.rows){
         const before={...state,mods:state.mods.filter(r=>r!==removed)},families=new Set(before.mods.flatMap(r=>byId.get(r.mod)!.family));
         const counts={prefix:0,suffix:0};for(const row of before.mods)counts[byId.get(row.mod)!.kind]++;
-        const pool=context.pool(grade.floor).filter(e=>counts[e.mod.kind]<caps[e.mod.kind]&&!e.mod.family.some(f=>families.has(f)));
+        const pool=context.rarePool?.(before,grade.floor)??context.pool(grade.floor).filter(e=>counts[e.mod.kind]<caps[e.mod.kind]&&!e.mod.family.some(f=>families.has(f)));
         if(pool.some(e=>!(e.tier.weight!>0)||e.tier.weightSource==='unknown'||!input.allowEstimates&&['estimate','community'].includes(e.tier.weightSource)))continue;
         const total=pool.reduce((n,e)=>n+e.tier.weight!,0);if(!total)continue;
-        const useful=(r:RolledMod)=>remaining.some(t=>context.accepts(r,t));
+        const useful=(e:typeof pool[number])=>e.targetMask!=null?!!(e.targetMask&remainingMask):remaining.some(t=>context.accepts({mod:e.mod.id,tier:e.tier.tier},t));
         const existing=before.mods.filter(r=>!r.fractured),repairNames=[...(existing.length?['Omen of Whittling']:[]),grade.name];
-        const retry=priced(repairNames)?pool.filter(e=>{const r={mod:e.mod.id,tier:e.tier.tier};return !useful(r)&&!protectedRow(r)&&existing.every(k=>level(k)!=null&&e.tier.ilvl<level(k)!);}).reduce((n,e)=>n+e.tier.weight!/total,0):0;
+        const retry=priced(repairNames)?pool.filter(e=>!useful(e)&&!(e.protected??protectedRow({mod:e.mod.id,tier:e.tier.tier}))&&existing.every(k=>level(k)!=null&&e.tier.ilvl<level(k)!)).reduce((n,e)=>n+e.tier.weight!/total,0):0;
         if(retry>=1-1e-12)continue;
         const mass=1/option.rows.length;spend(repairNames,mass*retry/(1-retry));
-        for(const e of pool){const row={mod:e.mod.id,tier:e.tier.tier};if(!useful(row))continue;displayed+=mass*e.tier.weight!/total;edges.push({p:mass*e.tier.weight!/total/(1-retry),state:{...before,mods:[...before.mods,row]}});}
+        for(const e of pool){if(!useful(e))continue;const row={mod:e.mod.id,tier:e.tier.tier};displayed+=mass*e.tier.weight!/total;edges.push({p:mass*e.tier.weight!/total/(1-retry),state:{...before,mods:[...before.mods,row]}});}
       }
       if(!edges.length)continue;
       const names=Object.keys(quantities).filter(n=>quantities[n]>0);
